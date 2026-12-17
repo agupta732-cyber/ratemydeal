@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RateMyDeal — Is This Used Phone Price Good?</title>
+<meta name="description" content="Check whether a used smartphone asking price looks good, fair, or expensive. Get a suggested offer and negotiation message.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/ratemydeal/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">RateMyDeal</div><span>Don't overpay. Check first.</span></div></header>
+<main class="wrap">
+<section class="hero">
+<h1>Is this used phone price a good deal?</h1>
+<p>Enter the phone, asking price, condition and city. Get a quick price check and a negotiation message.</p>
+</section>
+
+<section class="card">
+<label>Phone model</label>
+<input id="phone" placeholder="e.g. iPhone 15 128GB">
+
+<label>Asking price (₹)</label>
+<input id="price" type="number" min="0" placeholder="e.g. 40000">
+
+<label>Condition</label>
+<select id="condition">
+<option value="good">Good</option>
+<option value="excellent">Excellent</option>
+<option value="fair">Fair</option>
+</select>
+
+<label>City</label>
+<input id="city" placeholder="e.g. Bangalore">
+
+<button id="check">Check My Deal</button>
+<p class="note">Demo MVP: estimates are illustrative until live market-price data is connected.</p>
+</section>
+
+<section id="result" class="card result hidden"></section>
+
+<section class="info">
+<h2>How RateMyDeal works</h2>
+<div class="grid">
+<div><b>1. Enter the deal</b><p>Tell us what you're being asked to pay.</p></div>
+<div><b>2. Get a rating</b><p>See a simple Good, Fair or Expensive result.</p></div>
+<div><b>3. Negotiate</b><p>Copy a ready-to-send offer message.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 RateMyDeal · Price checks are estimates, not guarantees.</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
