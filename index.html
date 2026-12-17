@@ -6,7 +6,7 @@
 
 <title>RateMyDeal - Used Phone Price & Deal Checker India</title>
 
-<meta name="description" content="Search hundreds of phones in India, compare used phone prices, check phone age, budget and estimated city prices in Bangalore, Delhi, Mumbai, Hyderabad and more.">
+<meta name="description" content="Search hundreds of phones in India, compare used phone prices, compare two phones, check phone age, budget and estimated city prices.">
 
 <link rel="canonical" href="https://agupta732-cyber.github.io/ratemydeal/">
 
@@ -28,6 +28,7 @@ header{
 }
 
 header h1{margin:0;font-size:30px}
+
 header p{
   margin:8px auto 0;
   max-width:760px;
@@ -109,8 +110,6 @@ button{
   opacity:.85;
   margin-top:4px;
 }
-
-/* CITY */
 
 .city-grid{
   display:grid;
@@ -229,6 +228,40 @@ button{
   color:#991b1b;
 }
 
+.compare-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.compare-box{
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:16px;
+}
+
+.compare-box h3{
+  margin-top:0;
+}
+
+.compare-price{
+  font-size:24px;
+  font-weight:bold;
+  color:#166534;
+  margin:10px 0;
+}
+
+.compare-winner{
+  margin-top:15px;
+  padding:16px;
+  border-radius:12px;
+  background:#dcfce7;
+  color:#166534;
+  font-weight:bold;
+  line-height:1.6;
+}
+
 .small{
   font-size:13px;
   color:#64748b;
@@ -243,6 +276,7 @@ footer{
 }
 
 @media(max-width:800px){
+
   .phone-grid{
     grid-template-columns:repeat(2,1fr);
   }
@@ -254,9 +288,14 @@ footer{
   .city-grid{
     grid-template-columns:repeat(3,1fr);
   }
+
+  .compare-grid{
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:600px){
+
   .search-row{
     grid-template-columns:1fr;
   }
@@ -283,12 +322,14 @@ footer{
 <body>
 
 <header>
-  <h1>📱 RateMyDeal</h1>
 
-  <p>
-    Search hundreds of popular phones, compare used prices,
-    check phone age, budgets and estimated city prices across India.
-  </p>
+<h1>📱 RateMyDeal</h1>
+
+<p>
+Search hundreds of popular phones, compare used prices,
+compare two phones, check phone age, budgets and estimated city prices across India.
+</p>
+
 </header>
 
 <div class="container">
@@ -351,37 +392,91 @@ oninput="renderPhones()">
 
 <h2>🔥 Popular Phone Searches</h2>
 
-<button class="popular-btn" onclick="quickSearch('iPhone 13')">
-iPhone 13
+<button class="popular-btn" onclick="quickSearch('iPhone 13')">iPhone 13</button>
+
+<button class="popular-btn" onclick="quickSearch('iPhone 14')">iPhone 14</button>
+
+<button class="popular-btn" onclick="quickSearch('Samsung Galaxy S23')">Galaxy S23</button>
+
+<button class="popular-btn" onclick="quickSearch('OnePlus 12')">OnePlus 12</button>
+
+<button class="popular-btn" onclick="quickSearch('Pixel 8')">Pixel 8</button>
+
+<button class="popular-btn" onclick="quickSearch('Nothing Phone 2')">Nothing Phone 2</button>
+
+<button class="popular-btn" onclick="quickSearch('Redmi Note 13 Pro')">Redmi Note 13 Pro</button>
+
+<button class="popular-btn" onclick="quickSearch('POCO X6 Pro')">POCO X6 Pro</button>
+
+</section>
+
+
+<!-- PHONE COMPARISON -->
+
+<section class="card">
+
+<h2>⚖️ Compare Two Used Phones</h2>
+
+<p class="small">
+Choose two phones and compare their estimated used prices and value.
+</p>
+
+<div class="compare-grid">
+
+<div class="compare-box">
+
+<h3>📱 Phone 1</h3>
+
+<select id="comparePhone1"></select>
+
+<br><br>
+
+<label><b>Storage</b></label>
+
+<select id="compareStorage1">
+
+<option value="128">128 GB</option>
+<option value="256">256 GB</option>
+<option value="512">512 GB</option>
+<option value="1024">1 TB</option>
+
+</select>
+
+</div>
+
+
+<div class="compare-box">
+
+<h3>📱 Phone 2</h3>
+
+<select id="comparePhone2"></select>
+
+<br><br>
+
+<label><b>Storage</b></label>
+
+<select id="compareStorage2">
+
+<option value="128">128 GB</option>
+<option value="256">256 GB</option>
+<option value="512">512 GB</option>
+<option value="1024">1 TB</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button
+onclick="comparePhones()"
+style="background:#2563eb;color:white;width:100%;margin-top:15px">
+
+⚖️ Compare Phones
+
 </button>
 
-<button class="popular-btn" onclick="quickSearch('iPhone 14')">
-iPhone 14
-</button>
-
-<button class="popular-btn" onclick="quickSearch('Samsung Galaxy S23')">
-Galaxy S23
-</button>
-
-<button class="popular-btn" onclick="quickSearch('OnePlus 12')">
-OnePlus 12
-</button>
-
-<button class="popular-btn" onclick="quickSearch('Pixel 8')">
-Pixel 8
-</button>
-
-<button class="popular-btn" onclick="quickSearch('Nothing Phone 2')">
-Nothing Phone 2
-</button>
-
-<button class="popular-btn" onclick="quickSearch('Redmi Note 13 Pro')">
-Redmi Note 13 Pro
-</button>
-
-<button class="popular-btn" onclick="quickSearch('POCO X6 Pro')">
-POCO X6 Pro
-</button>
+<div id="compareResult"></div>
 
 </section>
 
@@ -443,53 +538,43 @@ Actual prices can vary by seller, condition, battery health and local demand.
 
 <div class="city-grid">
 
-<button class="city-btn active"
-onclick="setCity('Bangalore',this)">
+<button class="city-btn active" onclick="setCity('Bangalore',this)">
 📍 Bangalore
 </button>
 
-<button class="city-btn"
-onclick="setCity('Delhi',this)">
+<button class="city-btn" onclick="setCity('Delhi',this)">
 📍 Delhi
 </button>
 
-<button class="city-btn"
-onclick="setCity('Mumbai',this)">
+<button class="city-btn" onclick="setCity('Mumbai',this)">
 📍 Mumbai
 </button>
 
-<button class="city-btn"
-onclick="setCity('Hyderabad',this)">
+<button class="city-btn" onclick="setCity('Hyderabad',this)">
 📍 Hyderabad
 </button>
 
-<button class="city-btn"
-onclick="setCity('Chennai',this)">
+<button class="city-btn" onclick="setCity('Chennai',this)">
 📍 Chennai
 </button>
 
-<button class="city-btn"
-onclick="setCity('Pune',this)">
+<button class="city-btn" onclick="setCity('Pune',this)">
 📍 Pune
 </button>
 
-<button class="city-btn"
-onclick="setCity('Kolkata',this)">
+<button class="city-btn" onclick="setCity('Kolkata',this)">
 📍 Kolkata
 </button>
 
-<button class="city-btn"
-onclick="setCity('Ahmedabad',this)">
+<button class="city-btn" onclick="setCity('Ahmedabad',this)">
 📍 Ahmedabad
 </button>
 
-<button class="city-btn"
-onclick="setCity('Jaipur',this)">
+<button class="city-btn" onclick="setCity('Jaipur',this)">
 📍 Jaipur
 </button>
 
-<button class="city-btn"
-onclick="setCity('Lucknow',this)">
+<button class="city-btn" onclick="setCity('Lucknow',this)">
 📍 Lucknow
 </button>
 
@@ -1151,6 +1236,160 @@ renderPhones();
 }
 
 
+/* PHONE COMPARISON */
+
+function comparePhones(){
+
+const index1=
+Number(document.getElementById("comparePhone1").value);
+
+const index2=
+Number(document.getElementById("comparePhone2").value);
+
+const storage1=
+Number(document.getElementById("compareStorage1").value);
+
+const storage2=
+Number(document.getElementById("compareStorage2").value);
+
+const p1=phones[index1];
+
+const p2=phones[index2];
+
+const price1=usedPrice(p1,storage1);
+
+const price2=usedPrice(p2,storage2);
+
+const difference=Math.abs(price1-price2);
+
+let winner="";
+
+if(price1<price2){
+
+winner=
+"🏆 "+p1.name+
+" is the lower-cost option by "+
+money(difference)+".";
+
+}
+
+else if(price2<price1){
+
+winner=
+"🏆 "+p2.name+
+" is the lower-cost option by "+
+money(difference)+".";
+
+}
+
+else{
+
+winner=
+"🤝 Both phones have approximately the same estimated used price.";
+
+}
+
+
+const links1=searchUrl(p1,storage1);
+
+const links2=searchUrl(p2,storage2);
+
+
+document.getElementById("compareResult").innerHTML=`
+
+<div class="compare-grid" style="margin-top:15px">
+
+<div class="compare-box">
+
+<h3>📱 ${p1.name}</h3>
+
+<div class="meta">${p1.brand}</div>
+
+<div class="compare-price">
+${money(price1)}
+</div>
+
+<div class="small">
+Estimated good-condition used price<br>
+Storage: ${storage1===1024?"1 TB":storage1+" GB"}
+</div>
+
+<div class="links">
+
+<a href="${links1.google}" target="_blank" rel="noopener">
+Google
+</a>
+
+<a href="${links1.amazon}" target="_blank" rel="noopener">
+Amazon
+</a>
+
+<a href="${links1.flipkart}" target="_blank" rel="noopener">
+Flipkart
+</a>
+
+</div>
+
+</div>
+
+
+<div class="compare-box">
+
+<h3>📱 ${p2.name}</h3>
+
+<div class="meta">${p2.brand}</div>
+
+<div class="compare-price">
+${money(price2)}
+</div>
+
+<div class="small">
+Estimated good-condition used price<br>
+Storage: ${storage2===1024?"1 TB":storage2+" GB"}
+</div>
+
+<div class="links">
+
+<a href="${links2.google}" target="_blank" rel="noopener">
+Google
+</a>
+
+<a href="${links2.amazon}" target="_blank" rel="noopener">
+Amazon
+</a>
+
+<a href="${links2.flipkart}" target="_blank" rel="noopener">
+Flipkart
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="compare-winner">
+
+${winner}
+
+<br><br>
+
+💰 Price difference:
+${money(difference)}
+
+<br><br>
+
+Remember: price is only one factor. Check battery health,
+physical condition, warranty, accessories and software support before buying.
+
+</div>
+
+`;
+
+}
+
+
 /* DEAL */
 
 function openDeal(name){
@@ -1656,9 +1895,17 @@ document.getElementById("dealPhone");
 const age=
 document.getElementById("agePhone");
 
+const compare1=
+document.getElementById("comparePhone1");
+
+const compare2=
+document.getElementById("comparePhone2");
+
 
 deal.innerHTML="";
 age.innerHTML="";
+compare1.innerHTML="";
+compare2.innerHTML="";
 
 
 phones.forEach((p,i)=>{
@@ -1680,7 +1927,42 @@ option2.textContent=p.name;
 
 age.appendChild(option2);
 
+
+const option3=
+document.createElement("option");
+
+option3.value=i;
+option3.textContent=p.name;
+
+compare1.appendChild(option3);
+
+
+const option4=
+document.createElement("option");
+
+option4.value=i;
+option4.textContent=p.name;
+
+compare2.appendChild(option4);
+
 });
+
+
+/* Default comparison phones */
+
+const default1=
+phones.findIndex(p=>p.name==="iPhone 13");
+
+const default2=
+phones.findIndex(p=>p.name==="Samsung Galaxy S23");
+
+if(default1>=0){
+compare1.value=default1;
+}
+
+if(default2>=0){
+compare2.value=default2;
+}
 
 
 const yearSelect=
