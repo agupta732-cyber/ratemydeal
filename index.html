@@ -1,54 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RateMyDeal — Is This Used Phone Price Good?</title>
-<meta name="description" content="Check whether a used smartphone asking price looks good, fair, or expensive. Get a suggested offer and negotiation message.">
-<link rel="canonical" href="https://YOUR-USERNAME.github.io/ratemydeal/">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RateMyDeal — Check Used Phone Price in India</title>
+  <meta name="description" content="Check whether a used phone price is a Good Deal, Fair Price, or Too Expensive. Get a suggested offer and maximum price.">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/ratemydeal/">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap nav"><div class="brand">RateMyDeal</div><span>Don't overpay. Check first.</span></div></header>
+<header>
+  <div class="wrap">
+    <h1>RateMyDeal</h1>
+    <p>Don't overpay. Check first.</p>
+  </div>
+</header>
+
 <main class="wrap">
-<section class="hero">
-<h1>Is this used phone price a good deal?</h1>
-<p>Enter the phone, asking price, condition and city. Get a quick price check and a negotiation message.</p>
-</section>
+  <section class="hero">
+    <h2>Is this used phone price a good deal?</h2>
+    <p>Enter the phone details and get a practical price estimate before you buy.</p>
 
-<section class="card">
-<label>Phone model</label>
-<input id="phone" placeholder="e.g. iPhone 15 128GB">
+    <form id="dealForm">
+      <label>Phone model
+        <select id="model" required>
+          <option value="iphone15">iPhone 15</option>
+        </select>
+      </label>
 
-<label>Asking price (₹)</label>
-<input id="price" type="number" min="0" placeholder="e.g. 40000">
+      <label>Storage
+        <select id="storage" required>
+          <option value="128">128 GB</option>
+          <option value="256">256 GB</option>
+          <option value="512">512 GB</option>
+        </select>
+      </label>
 
-<label>Condition</label>
-<select id="condition">
-<option value="good">Good</option>
-<option value="excellent">Excellent</option>
-<option value="fair">Fair</option>
-</select>
+      <label>Asking price (₹)
+        <input id="asking" type="number" min="1" placeholder="e.g. 40000" required>
+      </label>
 
-<label>City</label>
-<input id="city" placeholder="e.g. Bangalore">
+      <label>Condition
+        <select id="condition">
+          <option value="excellent">Excellent / like new</option>
+          <option value="good" selected>Good</option>
+          <option value="fair">Fair / visible marks</option>
+        </select>
+      </label>
 
-<button id="check">Check My Deal</button>
-<p class="note">Demo MVP: estimates are illustrative until live market-price data is connected.</p>
-</section>
+      <label>Battery health
+        <select id="battery">
+          <option value="95">95–100%</option>
+          <option value="90" selected>90–94%</option>
+          <option value="85">85–89%</option>
+          <option value="80">Below 85%</option>
+        </select>
+      </label>
 
-<section id="result" class="card result hidden"></section>
+      <label>Warranty
+        <select id="warranty">
+          <option value="yes">Warranty remaining</option>
+          <option value="no" selected>No warranty</option>
+        </select>
+      </label>
 
-<section class="info">
-<h2>How RateMyDeal works</h2>
-<div class="grid">
-<div><b>1. Enter the deal</b><p>Tell us what you're being asked to pay.</p></div>
-<div><b>2. Get a rating</b><p>See a simple Good, Fair or Expensive result.</p></div>
-<div><b>3. Negotiate</b><p>Copy a ready-to-send offer message.</p></div>
-</div>
-</section>
+      <label>Bill / box
+        <select id="billbox">
+          <option value="both" selected>Bill + box</option>
+          <option value="one">Either bill or box</option>
+          <option value="none">Neither</option>
+        </select>
+      </label>
+
+      <label>City
+        <input id="city" type="text" placeholder="e.g. Bangalore">
+      </label>
+
+      <button type="submit">Check My Deal</button>
+    </form>
+  </section>
+
+  <section id="result" class="result hidden"></section>
+
+  <section class="info">
+    <h2>How RateMyDeal works</h2>
+    <p>RateMyDeal compares your asking price with a current market reference, then adjusts the estimate for condition, battery health, warranty and bill/box.</p>
+    <p><strong>Important:</strong> this is an estimate, not a guaranteed buying or selling price. Prices vary by seller, city, stock and phone condition.</p>
+    <p class="source">Current reference data: iPhone 15 second-hand/refurbished prices checked in December 2026 from public Indian market sources.</p>
+  </section>
 </main>
-<footer><div class="wrap">© 2026 RateMyDeal · Price checks are estimates, not guarantees.</div></footer>
+
+<footer class="wrap">© 2026 RateMyDeal</footer>
 <script src="script.js"></script>
 </body>
 </html>
