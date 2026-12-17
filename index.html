@@ -301,6 +301,49 @@ background:#fee2e2;
 color:#991b1b;
 }
 
+/* STORAGE COMPARISON */
+
+.storage-table{
+margin-top:14px;
+overflow-x:auto;
+}
+
+.storage-row{
+display:flex;
+align-items:center;
+gap:10px;
+padding:11px 8px;
+border-bottom:1px solid #e5e7eb;
+}
+
+.storage-name{
+width:75px;
+font-weight:bold;
+}
+
+.storage-price{
+width:105px;
+font-weight:bold;
+}
+
+.storage-track{
+flex:1;
+height:18px;
+background:#e5e7eb;
+border-radius:5px;
+overflow:hidden;
+}
+
+.storage-bar{
+height:18px;
+background:#2563eb;
+border-radius:5px;
+}
+
+.storage-best{
+background:#dcfce7;
+}
+
 .specs{
 margin-top:10px;
 padding:14px;
@@ -402,7 +445,7 @@ Clear Favorites
 Quickly find phones you recently checked.
 </p>
 
-<button class="recent-btn" onclick="showRecentlyViewed()">
+<button class="recent-btn" onclick="showRecentlyViewed">
 🕘 Show Recently Viewed
 </button>
 
@@ -453,6 +496,24 @@ price looks attractive for that location.
 <select id="cityDealPhone" onchange="showCityDeal()"></select>
 
 <div id="cityDealResult"></div>
+</div>
+
+<!-- NEW STORAGE COMPARISON -->
+
+<div class="card">
+<h2>📊 Storage Price Comparison</h2>
+
+<p class="seo-text">
+See how storage size affects the estimated used-phone price.
+Compare 128GB, 256GB, 512GB and 1TB prices for popular phones.
+</p>
+
+<label>Choose Phone</label>
+
+<select id="storageComparePhone"
+onchange="showStorageComparison()"></select>
+
+<div id="storageCompareResult"></div>
 </div>
 
 <div class="card">
@@ -2161,7 +2222,7 @@ market transaction data.
 `;
 }
 
-/* NEW CITY DEAL SCORE */
+/* CITY DEAL */
 
 function showCityDeal(){
 
@@ -2258,6 +2319,103 @@ Actual local prices may differ between sellers.
 `;
 }
 
+/* STORAGE PRICE COMPARISON */
+
+function showStorageComparison(){
+
+const name=document.getElementById(
+"storageComparePhone"
+).value;
+
+const phone=phones.find(
+p=>p.name===name
+);
+
+const box=document.getElementById(
+"storageCompareResult"
+);
+
+if(!phone){
+box.innerHTML="";
+return;
+}
+
+const storages=[128,256,512,1024];
+
+const prices=storages.map(storage=>({
+storage:storage,
+price:usedPrice(phone,storage)
+}));
+
+const max=Math.max(
+...prices.map(x=>x.price)
+);
+
+const basePrice=prices[0].price;
+
+box.innerHTML=`
+
+<div class="result">
+
+<h3>📱 ${phone.name}</h3>
+
+<p>
+Estimated used prices by storage:
+</p>
+
+<div class="storage-table">
+
+${prices.map(x=>{
+
+const width=Math.max(
+15,
+Math.round((x.price/max)*100)
+);
+
+const difference=x.price-basePrice;
+
+return`
+
+<div class="storage-row">
+
+<div class="storage-name">
+${x.storage===1024?"1 TB":x.storage+" GB"}
+</div>
+
+<div class="storage-price">
+${money(x.price)}
+</div>
+
+<div class="storage-track">
+<div class="storage-bar"
+style="width:${width}%"></div>
+</div>
+
+</div>
+
+<p class="small" style="margin:0 0 8px 8px;">
+${x.storage===128
+?"Base storage"
+:"+"+money(difference)+" vs 128GB"}
+</p>
+
+`;
+
+}).join("")}
+
+</div>
+
+<p class="small">
+Estimated prices are based on the RateMyDeal pricing model.
+Higher storage usually has a higher resale value.
+Actual used prices vary by condition, battery health,
+seller and location.
+</p>
+
+</div>
+`;
+}
+
 /* SELECTS */
 
 function populateSelects(){
@@ -2268,6 +2426,9 @@ const c1=document.getElementById("comparePhone1");
 const c2=document.getElementById("comparePhone2");
 const history=document.getElementById("historyPhone");
 const cityPhone=document.getElementById("cityDealPhone");
+const storageComparePhone=document.getElementById(
+"storageComparePhone"
+);
 
 phones.forEach(p=>{
 
@@ -2277,6 +2438,9 @@ c1.add(new Option(p.name,p.name));
 c2.add(new Option(p.name,p.name));
 history.add(new Option(p.name,p.name));
 cityPhone.add(new Option(p.name,p.name));
+storageComparePhone.add(
+new Option(p.name,p.name)
+);
 
 });
 
@@ -2288,6 +2452,7 @@ age.value="iPhone 13";
 
 history.value="iPhone 13";
 cityPhone.value="iPhone 13";
+storageComparePhone.value="iPhone 13";
 
 const yearSelect=document.getElementById(
 "purchaseYear"
@@ -2311,6 +2476,7 @@ showFavorites();
 showRecentlyViewed();
 showPriceHistory();
 showCityDeal();
+showStorageComparison();
 }
 
 function showTopScores(){
