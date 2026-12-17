@@ -12,20 +12,30 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
   background:#f5f7fb;
   color:#172033;
 }
+
 header{
   background:linear-gradient(135deg,#172554,#2563eb);
   color:white;
   padding:28px 16px;
   text-align:center;
 }
-header h1{margin:0 0 8px;font-size:30px}
-header p{margin:0;opacity:.95}
+
+header h1{
+  margin:0 0 8px;
+  font-size:30px;
+}
+
+header p{
+  margin:0;
+  opacity:.95;
+}
 
 .container{
   max-width:1100px;
@@ -70,7 +80,9 @@ button{
   font-weight:600;
 }
 
-button:hover{opacity:.9}
+button:hover{
+  opacity:.9;
+}
 
 .brand-buttons button,
 .budget-buttons button,
@@ -149,9 +161,17 @@ button:hover{opacity:.9}
   font-weight:bold;
 }
 
-.score-high{color:#15803d}
-.score-mid{color:#ca8a04}
-.score-low{color:#dc2626}
+.score-high{
+  color:#15803d;
+}
+
+.score-mid{
+  color:#ca8a04;
+}
+
+.score-low{
+  color:#dc2626;
+}
 
 .result{
   margin-top:12px;
@@ -160,9 +180,20 @@ button:hover{opacity:.9}
   background:#eff6ff;
 }
 
-.deal-good{background:#dcfce7;color:#166534}
-.deal-fair{background:#fef9c3;color:#854d0e}
-.deal-bad{background:#fee2e2;color:#991b1b}
+.deal-good{
+  background:#dcfce7;
+  color:#166534;
+}
+
+.deal-fair{
+  background:#fef9c3;
+  color:#854d0e;
+}
+
+.deal-bad{
+  background:#fee2e2;
+  color:#991b1b;
+}
 
 .best-deal{
   border:2px solid #f59e0b;
@@ -183,6 +214,31 @@ button:hover{opacity:.9}
 .small{
   font-size:13px;
   color:#64748b;
+}
+
+.details-btn{
+  width:100%;
+  background:#172554;
+  margin-top:8px;
+}
+
+.whatsapp-btn{
+  width:100%;
+  background:#16a34a;
+  margin-top:6px;
+}
+
+.specs{
+  margin-top:10px;
+  padding:14px;
+  background:#f8fafc;
+  border-radius:10px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.specs strong{
+  color:#172033;
 }
 
 footer{
@@ -243,6 +299,7 @@ footer{
 
 <div class="card">
   <h2>🔥 Popular Phone Searches</h2>
+
   <button class="quick" onclick="quickSearch('iPhone 13')">iPhone 13</button>
   <button class="quick" onclick="quickSearch('iPhone 14')">iPhone 14</button>
   <button class="quick" onclick="quickSearch('Galaxy S23')">Samsung Galaxy S23</button>
@@ -253,28 +310,35 @@ footer{
   <button class="quick" onclick="quickSearch('X6 Pro')">POCO X6 Pro</button>
 </div>
 
-<!-- NEW BEST DEALS SECTION -->
 <div class="card">
   <h2>🔥 Best Deals Today</h2>
+
   <p class="small">
     Phones with the strongest estimated used-phone value on RateMyDeal.
   </p>
+
   <div id="bestDeals" class="grid"></div>
 </div>
 
 <div class="card">
   <h2>⭐ Phone Value Score</h2>
+
   <p class="small">
     Our simple RateMyDeal score helps compare used-phone value.
     It is an estimate, not an official review.
   </p>
+
   <div id="topScores"></div>
 </div>
+
+<!-- PHONE DETAILS RESULT -->
+<div id="phoneDetails"></div>
 
 <div class="card">
   <h2>⚖️ Compare Two Phones</h2>
 
   <div class="grid">
+
     <div>
       <label>Phone 1</label>
       <select id="comparePhone1"></select>
@@ -300,6 +364,7 @@ footer{
         <option value="1024">1 TB</option>
       </select>
     </div>
+
   </div>
 
   <button onclick="comparePhones()">Compare Phones</button>
@@ -385,6 +450,7 @@ footer{
 
 <div class="card">
   <h2>📱 Browse Phones</h2>
+
   <div id="phoneGrid" class="grid"></div>
 </div>
 
@@ -697,6 +763,7 @@ function cityPrice(phone,storage=128){
 }
 
 function searchUrl(site,phone){
+
   const q=encodeURIComponent(phone.name+" used phone India");
 
   if(site==="google")
@@ -709,6 +776,7 @@ function searchUrl(site,phone){
 }
 
 /* VALUE SCORE */
+
 function valueScore(phone){
 
   const used=usedPrice(phone,128);
@@ -752,19 +820,24 @@ function valueScore(phone){
 }
 
 function scoreClass(score){
+
   if(score>=85) return "score-high";
   if(score>=70) return "score-mid";
+
   return "score-low";
 }
 
 function scoreText(score){
+
   if(score>=85) return "Excellent Value";
   if(score>=75) return "Very Good Value";
   if(score>=65) return "Good Value";
+
   return "Average Value";
 }
 
-/* NEW BEST DEALS */
+/* BEST DEALS */
+
 function dealScore(phone){
 
   const price=usedPrice(phone,128);
@@ -824,11 +897,316 @@ function showBestDeals(){
           Check Deal
         </button>
 
+        <button class="whatsapp-btn"
+          onclick="shareWhatsApp('${p.name.replace(/'/g,"\\'")}')">
+          🟢 Share Deal
+        </button>
+
       </div>
     `;
 
   }).join("");
 }
+
+/* FEATURED PHONE SPECS */
+
+const phoneSpecs={
+
+  "iPhone 13":{
+    year:2021,
+    processor:"A15 Bionic",
+    display:"6.1-inch OLED",
+    camera:"12MP + 12MP",
+    battery:"3227 mAh",
+    network:"5G"
+  },
+
+  "iPhone 14":{
+    year:2022,
+    processor:"A15 Bionic",
+    display:"6.1-inch OLED",
+    camera:"12MP + 12MP",
+    battery:"3279 mAh",
+    network:"5G"
+  },
+
+  "iPhone 15":{
+    year:2023,
+    processor:"A16 Bionic",
+    display:"6.1-inch OLED",
+    camera:"48MP + 12MP",
+    battery:"3349 mAh",
+    network:"5G"
+  },
+
+  "iPhone 16":{
+    year:2024,
+    processor:"A18",
+    display:"6.1-inch OLED",
+    camera:"48MP + 12MP",
+    battery:"3561 mAh",
+    network:"5G"
+  },
+
+  "Galaxy S23":{
+    year:2023,
+    processor:"Snapdragon 8 Gen 2",
+    display:"6.1-inch AMOLED",
+    camera:"50MP + 12MP + 10MP",
+    battery:"3900 mAh",
+    network:"5G"
+  },
+
+  "Galaxy S24":{
+    year:2024,
+    processor:"Exynos 2400 / Snapdragon",
+    display:"6.2-inch AMOLED",
+    camera:"50MP + 12MP + 10MP",
+    battery:"4000 mAh",
+    network:"5G"
+  },
+
+  "Galaxy S25":{
+    year:2025,
+    processor:"Snapdragon 8 Elite",
+    display:"6.2-inch AMOLED",
+    camera:"50MP + 12MP + 10MP",
+    battery:"4000 mAh",
+    network:"5G"
+  },
+
+  "OnePlus 11":{
+    year:2023,
+    processor:"Snapdragon 8 Gen 2",
+    display:"6.7-inch AMOLED",
+    camera:"50MP + 48MP + 32MP",
+    battery:"5000 mAh",
+    network:"5G"
+  },
+
+  "OnePlus 12":{
+    year:2024,
+    processor:"Snapdragon 8 Gen 3",
+    display:"6.82-inch AMOLED",
+    camera:"50MP + 64MP + 48MP",
+    battery:"5400 mAh",
+    network:"5G"
+  },
+
+  "OnePlus 13":{
+    year:2025,
+    processor:"Snapdragon 8 Elite",
+    display:"6.82-inch AMOLED",
+    camera:"50MP + 50MP + 50MP",
+    battery:"6000 mAh",
+    network:"5G"
+  },
+
+  "Pixel 7":{
+    year:2022,
+    processor:"Google Tensor G2",
+    display:"6.3-inch OLED",
+    camera:"50MP + 12MP",
+    battery:"4355 mAh",
+    network:"5G"
+  },
+
+  "Pixel 8":{
+    year:2023,
+    processor:"Google Tensor G3",
+    display:"6.2-inch OLED",
+    camera:"50MP + 12MP",
+    battery:"4575 mAh",
+    network:"5G"
+  },
+
+  "Pixel 9":{
+    year:2024,
+    processor:"Google Tensor G4",
+    display:"6.3-inch OLED",
+    camera:"50MP + 48MP",
+    battery:"4700 mAh",
+    network:"5G"
+  },
+
+  "Nothing Phone 2":{
+    year:2023,
+    processor:"Snapdragon 8+ Gen 1",
+    display:"6.7-inch OLED",
+    camera:"50MP + 50MP",
+    battery:"4700 mAh",
+    network:"5G"
+  },
+
+  "Redmi Note 13 Pro":{
+    year:2024,
+    processor:"Snapdragon 7s Gen 2",
+    display:"6.67-inch AMOLED",
+    camera:"200MP + 8MP + 2MP",
+    battery:"5100 mAh",
+    network:"5G"
+  },
+
+  "POCO X6 Pro":{
+    year:2024,
+    processor:"Dimensity 8300 Ultra",
+    display:"6.67-inch AMOLED",
+    camera:"64MP + 8MP + 2MP",
+    battery:"5000 mAh",
+    network:"5G"
+  },
+
+  "Motorola Edge 50 Pro":{
+    year:2024,
+    processor:"Snapdragon 7 Gen 3",
+    display:"6.7-inch pOLED",
+    camera:"50MP + 13MP + 10MP",
+    battery:"4500 mAh",
+    network:"5G"
+  },
+
+  "vivo V40":{
+    year:2024,
+    processor:"Snapdragon 7 Gen 3",
+    display:"6.78-inch AMOLED",
+    camera:"50MP + 50MP",
+    battery:"5500 mAh",
+    network:"5G"
+  },
+
+  "OPPO Reno 12":{
+    year:2024,
+    processor:"Dimensity 7300-Energy",
+    display:"6.7-inch AMOLED",
+    camera:"50MP + 8MP + 2MP",
+    battery:"5000 mAh",
+    network:"5G"
+  }
+
+};
+
+/* PHONE DETAILS */
+
+function showPhoneDetails(name){
+
+  const phone=phones.find(p=>p.name===name);
+  const spec=phoneSpecs[name];
+
+  if(!phone||!spec){
+
+    document.getElementById("phoneDetails").innerHTML=`
+      <div class="card">
+        <h2>📱 ${name}</h2>
+        <p>Detailed specifications are not available yet for this phone.</p>
+      </div>
+    `;
+
+    document.getElementById("phoneDetails")
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+
+    return;
+  }
+
+  const price=usedPrice(phone,128);
+  const score=valueScore(phone);
+
+  document.getElementById("phoneDetails").innerHTML=`
+
+    <div class="card">
+
+      <h2>📋 ${phone.name} Details</h2>
+
+      <div class="phone-brand">
+        ${phone.brand}
+      </div>
+
+      <div class="specs">
+
+        <strong>📅 Release Year:</strong>
+        ${spec.year}<br>
+
+        <strong>⚙️ Processor:</strong>
+        ${spec.processor}<br>
+
+        <strong>📺 Display:</strong>
+        ${spec.display}<br>
+
+        <strong>📸 Camera:</strong>
+        ${spec.camera}<br>
+
+        <strong>🔋 Battery:</strong>
+        ${spec.battery}<br>
+
+        <strong>📡 Network:</strong>
+        ${spec.network}
+
+      </div>
+
+      <div class="price">
+        ${money(price)}
+      </div>
+
+      <div class="small">
+        Estimated used price • 128 GB
+      </div>
+
+      <div class="score ${scoreClass(score)}">
+        ⭐ Value Score: ${score}/100
+        <br>
+        <span class="small">${scoreText(score)}</span>
+      </div>
+
+      <button onclick="openDeal('${phone.name.replace(/'/g,"\\'")}')">
+        🧮 Check Deal
+      </button>
+
+      <button class="whatsapp-btn"
+        onclick="shareWhatsApp('${phone.name.replace(/'/g,"\\'")}')">
+        🟢 Share Deal on WhatsApp
+      </button>
+
+    </div>
+  `;
+
+  document.getElementById("phoneDetails")
+    .scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+}
+
+/* WHATSAPP SHARE */
+
+function shareWhatsApp(name){
+
+  const phone=phones.find(p=>p.name===name);
+
+  if(!phone)return;
+
+  const price=usedPrice(phone,128);
+  const score=valueScore(phone);
+
+  const message=
+`📱 RateMyDeal - ${phone.name}
+
+💰 Estimated used price: ${money(price)}
+⭐ Value Score: ${score}/100
+
+Check this phone and deal:
+https://agupta732-cyber.github.io/ratemydeal/
+
+Prices are estimates and may vary by condition, battery health, seller and location.`;
+
+  const url=
+    "https://wa.me/?text="+encodeURIComponent(message);
+
+  window.open(url,"_blank");
+}
+
+/* BRAND */
 
 function setBrand(brand,button){
 
@@ -837,10 +1215,13 @@ function setBrand(brand,button){
   document.querySelectorAll(".brand-buttons button")
     .forEach(b=>b.classList.remove("active"));
 
-  if(button) button.classList.add("active");
+  if(button)
+    button.classList.add("active");
 
   renderPhones();
 }
+
+/* QUICK SEARCH */
 
 function quickSearch(name){
 
@@ -851,7 +1232,8 @@ function quickSearch(name){
   document.querySelectorAll(".brand-buttons button")
     .forEach(b=>b.classList.remove("active"));
 
-  document.querySelector(".brand-buttons button").classList.add("active");
+  document.querySelector(".brand-buttons button")
+    .classList.add("active");
 
   renderPhones();
 
@@ -860,6 +1242,8 @@ function quickSearch(name){
     behavior:"smooth"
   });
 }
+
+/* PHONE GRID */
 
 function renderPhones(){
 
@@ -893,7 +1277,10 @@ function renderPhones(){
   const grid=document.getElementById("phoneGrid");
 
   if(!list.length){
-    grid.innerHTML="<p>No phones found. Try another search.</p>";
+
+    grid.innerHTML=
+      "<p>No phones found. Try another search.</p>";
+
     return;
   }
 
@@ -901,11 +1288,15 @@ function renderPhones(){
 
     const score=valueScore(p);
     const price=usedPrice(p,selectedStorage);
+    const hasDetails=!!phoneSpecs[p.name];
 
     return `
+
       <div class="phone-card">
 
-        <div class="phone-brand">${p.brand}</div>
+        <div class="phone-brand">
+          ${p.brand}
+        </div>
 
         <h3>${p.name}</h3>
 
@@ -918,37 +1309,94 @@ function renderPhones(){
         </div>
 
         <div class="storage-buttons">
-          <button onclick="changeStorage(128)">128 GB</button>
-          <button onclick="changeStorage(256)">256 GB</button>
-          <button onclick="changeStorage(512)">512 GB</button>
-          <button onclick="changeStorage(1024)">1 TB</button>
+
+          <button onclick="changeStorage(128)">
+            128 GB
+          </button>
+
+          <button onclick="changeStorage(256)">
+            256 GB
+          </button>
+
+          <button onclick="changeStorage(512)">
+            512 GB
+          </button>
+
+          <button onclick="changeStorage(1024)">
+            1 TB
+          </button>
+
         </div>
 
         <div class="score ${scoreClass(score)}">
-          ⭐ Value Score: ${score}/100<br>
-          <span class="small">${scoreText(score)}</span>
+
+          ⭐ Value Score: ${score}/100
+
+          <br>
+
+          <span class="small">
+            ${scoreText(score)}
+          </span>
+
         </div>
 
         <div class="small">
+
           Good: ${money(price)}<br>
+
           Excellent: ${money(price*1.12)}<br>
+
           Fair: ${money(price*.82)}
+
         </div>
 
         <div class="links">
-          <a href="${searchUrl("google",p)}" target="_blank">Google</a>
-          <a href="${searchUrl("amazon",p)}" target="_blank">Amazon</a>
-          <a href="${searchUrl("flipkart",p)}" target="_blank">Flipkart</a>
+
+          <a href="${searchUrl("google",p)}"
+             target="_blank">
+             Google
+          </a>
+
+          <a href="${searchUrl("amazon",p)}"
+             target="_blank">
+             Amazon
+          </a>
+
+          <a href="${searchUrl("flipkart",p)}"
+             target="_blank">
+             Flipkart
+          </a>
+
         </div>
 
+        ${
+          hasDetails
+          ?
+          `<button class="details-btn"
+             onclick="showPhoneDetails('${p.name.replace(/'/g,"\\'")}')">
+             📋 View Details
+           </button>`
+          :
+          ""
+        }
+
         <button onclick="openDeal('${p.name.replace(/'/g,"\\'")}')">
-          Check Deal
+          🧮 Check Deal
+        </button>
+
+        <button class="whatsapp-btn"
+          onclick="shareWhatsApp('${p.name.replace(/'/g,"\\'")}')">
+          🟢 Share Deal
         </button>
 
       </div>
+
     `;
+
   }).join("");
 }
+
+/* STORAGE */
 
 function changeStorage(storage){
 
@@ -956,6 +1404,8 @@ function changeStorage(storage){
 
   renderPhones();
 }
+
+/* COMPARE */
 
 function comparePhones(){
 
@@ -967,8 +1417,13 @@ function comparePhones(){
     p=>p.name===document.getElementById("comparePhone2").value
   );
 
-  const s1=Number(document.getElementById("compareStorage1").value);
-  const s2=Number(document.getElementById("compareStorage2").value);
+  const s1=Number(
+    document.getElementById("compareStorage1").value
+  );
+
+  const s2=Number(
+    document.getElementById("compareStorage2").value
+  );
 
   if(!p1||!p2)return;
 
@@ -981,29 +1436,42 @@ function comparePhones(){
   let winner="Both are close in price.";
 
   if(price1<price2)
-    winner=`${p1.name} is cheaper by ${money(price2-price1)}.`;
+    winner=
+      `${p1.name} is cheaper by ${money(price2-price1)}.`;
 
   if(price2<price1)
-    winner=`${p2.name} is cheaper by ${money(price1-price2)}.`;
+    winner=
+      `${p2.name} is cheaper by ${money(price1-price2)}.`;
 
   document.getElementById("compareResult").innerHTML=`
+
     <div class="result">
-      <h3>${p1.name} vs ${p2.name}</h3>
+
+      <h3>
+        ${p1.name} vs ${p2.name}
+      </h3>
 
       <p>
-        <b>${p1.name}:</b> ${money(price1)}
+        <b>${p1.name}:</b>
+        ${money(price1)}
         • ⭐ ${score1}/100
       </p>
 
       <p>
-        <b>${p2.name}:</b> ${money(price2)}
+        <b>${p2.name}:</b>
+        ${money(price2)}
         • ⭐ ${score2}/100
       </p>
 
-      <p><b>${winner}</b></p>
+      <p>
+        <b>${winner}</b>
+      </p>
+
     </div>
   `;
 }
+
+/* OPEN DEAL */
 
 function openDeal(name){
 
@@ -1016,10 +1484,13 @@ function openDeal(name){
     });
 }
 
+/* DEAL CHECKER */
+
 function checkDeal(){
 
   const phone=phones.find(
-    p=>p.name===document.getElementById("dealPhone").value
+    p=>p.name===
+    document.getElementById("dealPhone").value
   );
 
   const storage=Number(
@@ -1036,9 +1507,11 @@ function checkDeal(){
   if(!phone||!asking){
 
     document.getElementById("dealResult").innerHTML=`
+
       <div class="result">
         Please select a phone and enter the seller's asking price.
       </div>
+
     `;
 
     return;
@@ -1058,59 +1531,114 @@ function checkDeal(){
   let cls="";
 
   if(ratio<=.80){
+
     title="🔥 GREAT DEAL";
     cls="deal-good";
+
   }else if(ratio<=.95){
+
     title="✅ GOOD DEAL";
     cls="deal-good";
+
   }else if(ratio<=1.10){
+
     title="🟡 FAIR PRICE";
     cls="deal-fair";
+
   }else if(ratio<=1.25){
+
     title="🟠 EXPENSIVE";
     cls="deal-bad";
+
   }else{
+
     title="🔴 TOO EXPENSIVE";
     cls="deal-bad";
+
   }
 
   document.getElementById("dealResult").innerHTML=`
+
     <div class="result ${cls}">
+
       <h3>${title}</h3>
-      <p>Estimated fair price: <b>${money(fair)}</b></p>
-      <p>Seller asking: <b>${money(asking)}</b></p>
-      <p>Value Score: <b>${valueScore(phone)}/100</b></p>
+
+      <p>
+        Estimated fair price:
+        <b>${money(fair)}</b>
+      </p>
+
+      <p>
+        Seller asking:
+        <b>${money(asking)}</b>
+      </p>
+
+      <p>
+        Value Score:
+        <b>${valueScore(phone)}/100</b>
+      </p>
+
+      <button class="whatsapp-btn"
+        onclick="shareWhatsApp('${phone.name.replace(/'/g,"\\'")}')">
+        🟢 Share This Deal
+      </button>
+
     </div>
+
   `;
 }
 
+/* PHONE AGE */
+
 function calculatePhoneAge(){
 
-  const phone=document.getElementById("agePhone").value;
-  const year=Number(document.getElementById("purchaseYear").value);
-  const age=new Date().getFullYear()-year;
+  const phone=
+    document.getElementById("agePhone").value;
+
+  const year=
+    Number(document.getElementById("purchaseYear").value);
+
+  const age=
+    new Date().getFullYear()-year;
 
   let message="";
 
   if(age<=1)
     message="Very recent phone.";
+
   else if(age<=2)
     message="Relatively new.";
+
   else if(age<=4)
     message="Good age for a used phone.";
+
   else if(age<=6)
-    message="Older phone. Check battery and software support.";
+    message=
+      "Older phone. Check battery and software support.";
+
   else
-    message="Old phone. Carefully check battery, parts and software support.";
+    message=
+      "Old phone. Carefully check battery, parts and software support.";
 
   document.getElementById("ageResult").innerHTML=`
+
     <div class="result">
+
       <h3>${phone}</h3>
-      <p>Approximate age: <b>${age} years</b></p>
+
+      <p>
+        Approximate age:
+        <b>${age} years</b>
+      </p>
+
       <p>${message}</p>
+
     </div>
+
   `;
 }
+
+/* BUDGET */
 
 function showBudget(budget){
 
@@ -1123,23 +1651,52 @@ function showBudget(budget){
 
     <div class="result">
 
-      <h3>Top used phones under ${money(budget)}</h3>
+      <h3>
+        Top used phones under ${money(budget)}
+      </h3>
 
       ${list.map(p=>`
+
         <p>
+
           <b>${p.name}</b> —
           ${money(usedPrice(p,128))}
           • ⭐ ${valueScore(p)}/100
+
           <br>
-          <a href="${searchUrl("google",p)}" target="_blank">Google</a> |
-          <a href="${searchUrl("amazon",p)}" target="_blank">Amazon</a> |
-          <a href="${searchUrl("flipkart",p)}" target="_blank">Flipkart</a>
+
+          <a href="${searchUrl("google",p)}"
+             target="_blank">
+             Google
+          </a>
+          |
+          <a href="${searchUrl("amazon",p)}"
+             target="_blank">
+             Amazon
+          </a>
+          |
+          <a href="${searchUrl("flipkart",p)}"
+             target="_blank">
+             Flipkart
+          </a>
+
+          <br>
+
+          <button
+            onclick="shareWhatsApp('${p.name.replace(/'/g,"\\'")}')">
+            🟢 Share
+          </button>
+
         </p>
+
       `).join("")}
 
     </div>
+
   `;
 }
+
+/* CITY */
 
 function setCity(city,button){
 
@@ -1148,7 +1705,8 @@ function setCity(city,button){
   document.querySelectorAll(".city-buttons button")
     .forEach(b=>b.classList.remove("active"));
 
-  if(button)button.classList.add("active");
+  if(button)
+    button.classList.add("active");
 
   showCityResults();
 }
@@ -1172,20 +1730,27 @@ function showCityResults(){
 
     <div class="result">
 
-      <h3>Estimated prices in ${selectedCity}</h3>
+      <h3>
+        Estimated prices in ${selectedCity}
+      </h3>
 
       ${popular.map(name=>{
 
-        const p=phones.find(x=>x.name===name);
+        const p=
+          phones.find(x=>x.name===name);
 
         if(!p)return"";
 
         return `
+
           <p>
+
             <b>${p.name}</b> —
             ${money(cityPrice(p,128))}
             • ⭐ ${valueScore(p)}/100
+
           </p>
+
         `;
 
       }).join("")}
@@ -1195,15 +1760,25 @@ function showCityResults(){
       </div>
 
     </div>
+
   `;
 }
 
+/* SELECTS */
+
 function populateSelects(){
 
-  const deal=document.getElementById("dealPhone");
-  const age=document.getElementById("agePhone");
-  const c1=document.getElementById("comparePhone1");
-  const c2=document.getElementById("comparePhone2");
+  const deal=
+    document.getElementById("dealPhone");
+
+  const age=
+    document.getElementById("agePhone");
+
+  const c1=
+    document.getElementById("comparePhone1");
+
+  const c2=
+    document.getElementById("comparePhone2");
 
   phones.forEach(p=>{
 
@@ -1220,19 +1795,28 @@ function populateSelects(){
   deal.value="iPhone 13";
   age.value="iPhone 13";
 
-  const yearSelect=document.getElementById("purchaseYear");
+  const yearSelect=
+    document.getElementById("purchaseYear");
 
-  const currentYear=new Date().getFullYear();
+  const currentYear=
+    new Date().getFullYear();
 
   for(let y=currentYear;y>=2006;y--){
-    yearSelect.add(new Option(y,y));
+
+    yearSelect.add(
+      new Option(y,y)
+    );
+
   }
 
-  yearSelect.value=currentYear-2;
+  yearSelect.value=
+    currentYear-2;
 
   showTopScores();
   showBestDeals();
 }
+
+/* TOP SCORES */
 
 function showTopScores(){
 
@@ -1248,14 +1832,22 @@ function showTopScores(){
 
         <div class="phone-card">
 
-          <div class="phone-brand">${p.brand}</div>
+          <div class="phone-brand">
+            ${p.brand}
+          </div>
 
           <h3>${p.name}</h3>
 
           <div class="score ${scoreClass(valueScore(p))}">
+
             ⭐ ${valueScore(p)}/100
+
             <br>
-            <span class="small">${scoreText(valueScore(p))}</span>
+
+            <span class="small">
+              ${scoreText(valueScore(p))}
+            </span>
+
           </div>
 
           <div>
@@ -1268,8 +1860,11 @@ function showTopScores(){
       `).join("")}
 
     </div>
+
   `;
 }
+
+/* START */
 
 populateSelects();
 renderPhones();
