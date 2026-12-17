@@ -4,11 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>RateMyDeal - Used Phone Price & Deal Checker India</title>
+<title>RateMyDeal - Used Phone Price Checker India | Compare Deals</title>
 
-<meta name="description" content="Search hundreds of phones in India, compare used phone prices, find the best used phone deals, compare phones, check phone age, budget and estimated city prices.">
+<meta name="description" content="RateMyDeal helps you check used phone prices in India, compare iPhone, Samsung, OnePlus, Pixel and other phones, find good deals, check phone age and compare estimated prices.">
+
+<meta name="keywords" content="used phone price India, used mobile price India, second hand phone price, used iPhone price, used Samsung price, used OnePlus price, used Pixel price, phone deal checker, used phone comparison, second hand mobile India">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta name="author" content="RateMyDeal">
 
 <link rel="canonical" href="https://agupta732-cyber.github.io/ratemydeal/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="RateMyDeal - Used Phone Price & Deal Checker India">
+<meta property="og:description" content="Check estimated used phone prices in India, compare phones and find better used-phone deals.">
+<meta property="og:url" content="https://agupta732-cyber.github.io/ratemydeal/">
+<meta property="og:site_name" content="RateMyDeal">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RateMyDeal - Used Phone Price Checker India">
+<meta name="twitter:description" content="Compare used phone prices, check phone value and find better deals in India.">
+
+<!-- Google Search Console can be added here later if needed -->
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"RateMyDeal",
+  "url":"https://agupta732-cyber.github.io/ratemydeal/",
+  "description":"Used phone price and deal checker for India.",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://agupta732-cyber.github.io/ratemydeal/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"How does RateMyDeal estimate used phone prices?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"RateMyDeal uses estimated phone values, storage adjustments and other factors to provide an approximate used-phone price. Actual prices can vary depending on condition, battery health, accessories, seller and location."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I compare two used phones?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. RateMyDeal lets you compare two phones by estimated used price and RateMyDeal value score."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I check whether a used phone is a good deal?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. Enter the phone, storage, seller asking price and condition in the Used Phone Deal Checker to receive an estimated deal rating."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Does RateMyDeal show prices for different Indian cities?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. RateMyDeal provides estimated used-phone prices for cities including Bangalore, Delhi, Mumbai, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Jaipur and Lucknow."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
 *{box-sizing:border-box}
@@ -241,6 +318,11 @@ button:hover{
   color:#172033;
 }
 
+.seo-text{
+  line-height:1.7;
+  color:#475569;
+}
+
 footer{
   text-align:center;
   padding:25px 15px;
@@ -260,7 +342,13 @@ footer{
 <div class="container">
 
 <div class="card">
-  <h2>🔎 Search Phones</h2>
+  <h2>🔎 Search Used Phones in India</h2>
+
+  <p class="seo-text">
+    Search and compare estimated used phone prices for iPhone, Samsung,
+    OnePlus, Google Pixel, Xiaomi, Redmi, POCO, Motorola, Nothing,
+    vivo, OPPO, realme, iQOO and more.
+  </p>
 
   <input id="searchInput"
          type="text"
@@ -311,10 +399,10 @@ footer{
 </div>
 
 <div class="card">
-  <h2>🔥 Best Deals Today</h2>
+  <h2>🔥 Best Used Phone Deals Today</h2>
 
   <p class="small">
-    Phones with the strongest estimated used-phone value on RateMyDeal.
+    Find phones with strong estimated used-phone value on RateMyDeal.
   </p>
 
   <div id="bestDeals" class="grid"></div>
@@ -324,18 +412,17 @@ footer{
   <h2>⭐ Phone Value Score</h2>
 
   <p class="small">
-    Our simple RateMyDeal score helps compare used-phone value.
-    It is an estimate, not an official review.
+    Our RateMyDeal score helps you compare estimated used-phone value.
+    It is an estimate and not an official review or market quotation.
   </p>
 
   <div id="topScores"></div>
 </div>
 
-<!-- PHONE DETAILS RESULT -->
 <div id="phoneDetails"></div>
 
 <div class="card">
-  <h2>⚖️ Compare Two Phones</h2>
+  <h2>⚖️ Compare Two Used Phones</h2>
 
   <div class="grid">
 
@@ -373,7 +460,7 @@ footer{
 </div>
 
 <div class="card">
-  <h2>💰 Phones Under Your Budget</h2>
+  <h2>💰 Used Phones Under Your Budget</h2>
 
   <div class="budget-buttons">
     <button onclick="showBudget(10000)">₹10K</button>
@@ -387,7 +474,7 @@ footer{
 </div>
 
 <div class="card">
-  <h2>🏙️ Used Phone Price Guide by City</h2>
+  <h2>🏙️ Used Phone Price Guide by City in India</h2>
 
   <div class="city-buttons">
     <button class="active" onclick="setCity('Bangalore',this)">Bangalore</button>
@@ -407,6 +494,11 @@ footer{
 
 <div class="card">
   <h2>🧮 Used Phone Deal Checker</h2>
+
+  <p class="seo-text">
+    Check whether a seller's asking price looks like a great, good,
+    fair or expensive deal based on our estimated used-phone value.
+  </p>
 
   <label>Phone</label>
   <select id="dealPhone"></select>
@@ -449,9 +541,37 @@ footer{
 </div>
 
 <div class="card">
-  <h2>📱 Browse Phones</h2>
+  <h2>📱 Browse Used Phones</h2>
+
+  <p class="seo-text">
+    Browse hundreds of popular used and second-hand phones available in
+    the RateMyDeal database. Search by brand or model and compare estimated
+    prices before buying a used mobile phone.
+  </p>
 
   <div id="phoneGrid" class="grid"></div>
+</div>
+
+<div class="card">
+  <h2>About RateMyDeal</h2>
+
+  <p class="seo-text">
+    RateMyDeal is a free used-phone price and deal checker designed for
+    buyers in India. You can search popular smartphones, compare two phones,
+    estimate used prices by storage, check phone age, review estimated city
+    prices and evaluate a seller's asking price.
+  </p>
+
+  <p class="seo-text">
+    The website covers popular brands including Apple, Samsung, OnePlus,
+    Google Pixel, Xiaomi, Redmi, POCO, Motorola, Nothing, vivo, OPPO,
+    realme, iQOO, ASUS, Sony, Honor, Nokia and Lava.
+  </p>
+
+  <p class="small">
+    All prices shown are estimates for informational purposes and are not
+    guaranteed resale or purchase prices.
+  </p>
 </div>
 
 </div>
@@ -775,8 +895,6 @@ function searchUrl(site,phone){
   return "https://www.flipkart.com/search?q="+q;
 }
 
-/* VALUE SCORE */
-
 function valueScore(phone){
 
   const used=usedPrice(phone,128);
@@ -835,8 +953,6 @@ function scoreText(score){
 
   return "Average Value";
 }
-
-/* BEST DEALS */
 
 function dealScore(phone){
 
@@ -907,8 +1023,6 @@ function showBestDeals(){
 
   }).join("");
 }
-
-/* FEATURED PHONE SPECS */
 
 const phoneSpecs={
 
@@ -1085,8 +1199,6 @@ const phoneSpecs={
 
 };
 
-/* PHONE DETAILS */
-
 function showPhoneDetails(name){
 
   const phone=phones.find(p=>p.name===name);
@@ -1178,8 +1290,6 @@ function showPhoneDetails(name){
     });
 }
 
-/* WHATSAPP SHARE */
-
 function shareWhatsApp(name){
 
   const phone=phones.find(p=>p.name===name);
@@ -1206,8 +1316,6 @@ Prices are estimates and may vary by condition, battery health, seller and locat
   window.open(url,"_blank");
 }
 
-/* BRAND */
-
 function setBrand(brand,button){
 
   currentBrand=brand;
@@ -1220,8 +1328,6 @@ function setBrand(brand,button){
 
   renderPhones();
 }
-
-/* QUICK SEARCH */
 
 function quickSearch(name){
 
@@ -1242,8 +1348,6 @@ function quickSearch(name){
     behavior:"smooth"
   });
 }
-
-/* PHONE GRID */
 
 function renderPhones(){
 
@@ -1396,16 +1500,12 @@ function renderPhones(){
   }).join("");
 }
 
-/* STORAGE */
-
 function changeStorage(storage){
 
   selectedStorage=storage;
 
   renderPhones();
 }
-
-/* COMPARE */
 
 function comparePhones(){
 
@@ -1471,8 +1571,6 @@ function comparePhones(){
   `;
 }
 
-/* OPEN DEAL */
-
 function openDeal(name){
 
   document.getElementById("dealPhone").value=name;
@@ -1483,8 +1581,6 @@ function openDeal(name){
       block:"center"
     });
 }
-
-/* DEAL CHECKER */
 
 function checkDeal(){
 
@@ -1588,8 +1684,6 @@ function checkDeal(){
   `;
 }
 
-/* PHONE AGE */
-
 function calculatePhoneAge(){
 
   const phone=
@@ -1637,8 +1731,6 @@ function calculatePhoneAge(){
 
   `;
 }
-
-/* BUDGET */
 
 function showBudget(budget){
 
@@ -1695,8 +1787,6 @@ function showBudget(budget){
 
   `;
 }
-
-/* CITY */
 
 function setCity(city,button){
 
@@ -1764,8 +1854,6 @@ function showCityResults(){
   `;
 }
 
-/* SELECTS */
-
 function populateSelects(){
 
   const deal=
@@ -1816,8 +1904,6 @@ function populateSelects(){
   showBestDeals();
 }
 
-/* TOP SCORES */
-
 function showTopScores(){
 
   const top=[...phones]
@@ -1863,8 +1949,6 @@ function showTopScores(){
 
   `;
 }
-
-/* START */
 
 populateSelects();
 renderPhones();
