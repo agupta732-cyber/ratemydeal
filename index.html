@@ -6,7 +6,7 @@
 
 <title>RateMyDeal - Used Phone Price & Deal Checker India</title>
 
-<meta name="description" content="Search 300+ popular phones in India, check estimated used prices and compare current phone prices on Google, Amazon and Flipkart.">
+<meta name="description" content="Search hundreds of popular phones in India, select storage, estimate used prices and check whether a second-hand phone is a good deal.">
 
 <meta name="keywords" content="used phone price India, second hand phone price, used mobile price, phone resale value, iPhone resale price, Samsung used phone price, OnePlus resale value">
 
@@ -35,7 +35,7 @@ font-weight:800;
 }
 
 header p{
-max-width:720px;
+max-width:760px;
 margin:10px auto 0;
 line-height:1.5;
 }
@@ -122,6 +122,28 @@ font-size:14px;
 margin-bottom:12px;
 }
 
+.storage{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+margin:10px 0;
+}
+
+.storage button{
+border:1px solid #d8deea;
+background:#fff;
+padding:6px 9px;
+border-radius:8px;
+cursor:pointer;
+font-size:12px;
+}
+
+.storage button.active{
+background:#172554;
+color:white;
+border-color:#172554;
+}
+
 .price{
 font-size:23px;
 font-weight:800;
@@ -183,7 +205,7 @@ border-color:#2563eb;
 
 .deal-form{
 display:grid;
-grid-template-columns:1fr 1fr 1fr 160px;
+grid-template-columns:1fr 1fr 1fr 1fr 160px;
 gap:12px;
 margin-top:15px;
 }
@@ -232,6 +254,12 @@ font-size:14px;
 margin:10px 0 15px;
 }
 
+.storage-note{
+font-size:12px;
+color:#667085;
+margin-top:8px;
+}
+
 footer{
 text-align:center;
 padding:30px 15px;
@@ -239,7 +267,7 @@ color:#667085;
 font-size:13px;
 }
 
-@media(max-width:950px){
+@media(max-width:1050px){
 .results{
 grid-template-columns:repeat(3,1fr);
 }
@@ -282,7 +310,7 @@ font-size:25px;
 <div class="logo">📱 RateMyDeal</div>
 
 <p>
-Search hundreds of popular phones, estimate used prices and compare current listings before buying.
+Search hundreds of popular phones, choose storage, estimate used prices and compare listings before buying.
 </p>
 
 </header>
@@ -338,14 +366,20 @@ oninput="renderPhones()">
 <h2>💰 Is This Phone a Good Deal?</h2>
 
 <p>
-Select a phone, enter the seller's asking price and choose the condition.
-RateMyDeal will give you a quick deal rating.
+Select a phone, storage and condition, then enter the seller's asking price.
 </p>
 
 <div class="deal-form">
 
-<select id="dealPhone">
+<select id="dealPhone" onchange="updateDealStorage()">
 <option value="">Select a phone</option>
+</select>
+
+<select id="dealStorage">
+<option value="128">128 GB</option>
+<option value="256" selected>256 GB</option>
+<option value="512">512 GB</option>
+<option value="1024">1 TB</option>
 </select>
 
 <input
@@ -380,8 +414,8 @@ Check My Deal
 <h2>How RateMyDeal Works</h2>
 
 <p>
-Search for a phone, check the estimated used price and compare the seller's asking price.
-You can also search Google, Amazon and Flipkart for current listings.
+Search for a phone, choose its storage and check the estimated used price.
+You can also open Google, Amazon and Flipkart to compare listings.
 </p>
 
 <h3>Before buying a used phone</h3>
@@ -416,7 +450,7 @@ storage, condition, age, warranty, accessories and location.
 <script>
 
 /* =========================================================
-   PHONE DATABASE — 300+ MODELS
+   PHONE DATABASE
 ========================================================= */
 
 const phones = [
@@ -468,7 +502,7 @@ const phones = [
 {name:"iPhone 7 Plus",brand:"Apple",price:11000},
 {name:"iPhone 7",brand:"Apple",price:9000},
 
-/* SAMSUNG S SERIES */
+/* SAMSUNG */
 
 {name:"Galaxy S26 Ultra",brand:"Samsung",price:135000},
 {name:"Galaxy S26+",brand:"Samsung",price:105000},
@@ -501,8 +535,6 @@ const phones = [
 {name:"Galaxy S10+",brand:"Samsung",price:18000},
 {name:"Galaxy S10",brand:"Samsung",price:16000},
 
-/* SAMSUNG A SERIES */
-
 {name:"Galaxy A57",brand:"Samsung",price:45000},
 {name:"Galaxy A56",brand:"Samsung",price:35000},
 {name:"Galaxy A55",brand:"Samsung",price:28000},
@@ -528,8 +560,6 @@ const phones = [
 {name:"Galaxy A13",brand:"Samsung",price:8500},
 {name:"Galaxy A12",brand:"Samsung",price:7500},
 
-/* SAMSUNG M SERIES */
-
 {name:"Galaxy M56",brand:"Samsung",price:30000},
 {name:"Galaxy M55",brand:"Samsung",price:26000},
 {name:"Galaxy M54",brand:"Samsung",price:22000},
@@ -549,60 +579,49 @@ const phones = [
 {name:"OnePlus 13",brand:"OnePlus",price:65000},
 {name:"OnePlus 13R",brand:"OnePlus",price:45000},
 {name:"OnePlus 13s",brand:"OnePlus",price:50000},
-
 {name:"OnePlus 12",brand:"OnePlus",price:55000},
 {name:"OnePlus 12R",brand:"OnePlus",price:40000},
 {name:"OnePlus 11",brand:"OnePlus",price:40000},
 {name:"OnePlus 11R",brand:"OnePlus",price:32000},
-
 {name:"OnePlus 10 Pro",brand:"OnePlus",price:35000},
 {name:"OnePlus 10T",brand:"OnePlus",price:30000},
 {name:"OnePlus 10R",brand:"OnePlus",price:26000},
-
 {name:"OnePlus 9 Pro",brand:"OnePlus",price:28000},
 {name:"OnePlus 9",brand:"OnePlus",price:22000},
 {name:"OnePlus 9R",brand:"OnePlus",price:20000},
-
 {name:"OnePlus 8 Pro",brand:"OnePlus",price:20000},
 {name:"OnePlus 8T",brand:"OnePlus",price:18000},
 {name:"OnePlus 8",brand:"OnePlus",price:16000},
-
 {name:"OnePlus Nord 6",brand:"OnePlus",price:35000},
 {name:"OnePlus Nord 5",brand:"OnePlus",price:30000},
 {name:"OnePlus Nord 4",brand:"OnePlus",price:25000},
 {name:"OnePlus Nord 3",brand:"OnePlus",price:22000},
 {name:"OnePlus Nord 2T",brand:"OnePlus",price:17000},
 {name:"OnePlus Nord 2",brand:"OnePlus",price:15000},
-
 {name:"OnePlus Nord CE5",brand:"OnePlus",price:22000},
 {name:"OnePlus Nord CE4",brand:"OnePlus",price:18000},
 {name:"OnePlus Nord CE3",brand:"OnePlus",price:16000},
 {name:"OnePlus Nord CE2",brand:"OnePlus",price:13000},
 
-/* GOOGLE PIXEL */
+/* GOOGLE */
 
 {name:"Pixel 11 Pro XL",brand:"Google",price:110000},
 {name:"Pixel 11 Pro",brand:"Google",price:95000},
 {name:"Pixel 11",brand:"Google",price:75000},
-
 {name:"Pixel 10 Pro XL",brand:"Google",price:100000},
 {name:"Pixel 10 Pro",brand:"Google",price:90000},
 {name:"Pixel 10",brand:"Google",price:70000},
 {name:"Pixel 10a",brand:"Google",price:45000},
-
 {name:"Pixel 9 Pro XL",brand:"Google",price:85000},
 {name:"Pixel 9 Pro",brand:"Google",price:75000},
 {name:"Pixel 9",brand:"Google",price:60000},
 {name:"Pixel 9a",brand:"Google",price:45000},
-
 {name:"Pixel 8 Pro",brand:"Google",price:60000},
 {name:"Pixel 8",brand:"Google",price:45000},
 {name:"Pixel 8a",brand:"Google",price:35000},
-
 {name:"Pixel 7 Pro",brand:"Google",price:45000},
 {name:"Pixel 7",brand:"Google",price:33000},
 {name:"Pixel 7a",brand:"Google",price:28000},
-
 {name:"Pixel 6 Pro",brand:"Google",price:30000},
 {name:"Pixel 6",brand:"Google",price:25000},
 {name:"Pixel 6a",brand:"Google",price:20000},
@@ -628,23 +647,18 @@ const phones = [
 {name:"Redmi Note 15 Pro+",brand:"Redmi",price:30000},
 {name:"Redmi Note 15 Pro",brand:"Redmi",price:26000},
 {name:"Redmi Note 15",brand:"Redmi",price:20000},
-
 {name:"Redmi Note 14 Pro+",brand:"Redmi",price:28000},
 {name:"Redmi Note 14 Pro",brand:"Redmi",price:24000},
 {name:"Redmi Note 14",brand:"Redmi",price:18000},
-
 {name:"Redmi Note 13 Pro+",brand:"Redmi",price:24000},
 {name:"Redmi Note 13 Pro",brand:"Redmi",price:20000},
 {name:"Redmi Note 13",brand:"Redmi",price:16000},
-
 {name:"Redmi Note 12 Pro+",brand:"Redmi",price:20000},
 {name:"Redmi Note 12 Pro",brand:"Redmi",price:17000},
 {name:"Redmi Note 12",brand:"Redmi",price:14000},
-
 {name:"Redmi Note 11 Pro+",brand:"Redmi",price:16000},
 {name:"Redmi Note 11 Pro",brand:"Redmi",price:14000},
 {name:"Redmi Note 11",brand:"Redmi",price:11000},
-
 {name:"Redmi 14C",brand:"Redmi",price:10000},
 {name:"Redmi 13C",brand:"Redmi",price:8500},
 {name:"Redmi 12C",brand:"Redmi",price:7500},
@@ -659,14 +673,12 @@ const phones = [
 {name:"POCO F5",brand:"POCO",price:24000},
 {name:"POCO F4",brand:"POCO",price:20000},
 {name:"POCO F3",brand:"POCO",price:17000},
-
 {name:"POCO X7 Pro",brand:"POCO",price:28000},
 {name:"POCO X7",brand:"POCO",price:22000},
 {name:"POCO X6 Pro",brand:"POCO",price:23000},
 {name:"POCO X6",brand:"POCO",price:19000},
 {name:"POCO X5 Pro",brand:"POCO",price:17000},
 {name:"POCO X5",brand:"POCO",price:14000},
-
 {name:"POCO M7 Pro",brand:"POCO",price:16000},
 {name:"POCO M6 Pro",brand:"POCO",price:14000},
 {name:"POCO M6",brand:"POCO",price:11000},
@@ -679,17 +691,14 @@ const phones = [
 {name:"Motorola Edge 60 Pro",brand:"Motorola",price:35000},
 {name:"Motorola Edge 60 Fusion",brand:"Motorola",price:25000},
 {name:"Motorola Edge 60",brand:"Motorola",price:28000},
-
 {name:"Motorola Edge 50 Pro",brand:"Motorola",price:30000},
 {name:"Motorola Edge 50 Fusion",brand:"Motorola",price:22000},
 {name:"Motorola Edge 50",brand:"Motorola",price:25000},
 {name:"Motorola Edge 40",brand:"Motorola",price:20000},
-
 {name:"Motorola Razr 60 Ultra",brand:"Motorola",price:80000},
 {name:"Motorola Razr 60",brand:"Motorola",price:55000},
 {name:"Motorola Razr 50 Ultra",brand:"Motorola",price:65000},
 {name:"Motorola Razr 50",brand:"Motorola",price:50000},
-
 {name:"Moto G86",brand:"Motorola",price:25000},
 {name:"Moto G85",brand:"Motorola",price:22000},
 {name:"Moto G75",brand:"Motorola",price:20000},
@@ -718,7 +727,6 @@ const phones = [
 {name:"vivo X100",brand:"vivo",price:60000},
 {name:"vivo X90 Pro",brand:"vivo",price:65000},
 {name:"vivo X90",brand:"vivo",price:50000},
-
 {name:"vivo V60",brand:"vivo",price:40000},
 {name:"vivo V50",brand:"vivo",price:35000},
 {name:"vivo V40",brand:"vivo",price:30000},
@@ -726,7 +734,6 @@ const phones = [
 {name:"vivo V29",brand:"vivo",price:25000},
 {name:"vivo V27",brand:"vivo",price:22000},
 {name:"vivo V25",brand:"vivo",price:18000},
-
 {name:"vivo T4",brand:"vivo",price:25000},
 {name:"vivo T3",brand:"vivo",price:20000},
 {name:"vivo T2",brand:"vivo",price:16000},
@@ -739,7 +746,6 @@ const phones = [
 {name:"OPPO Find X8",brand:"OPPO",price:60000},
 {name:"OPPO Find X7 Ultra",brand:"OPPO",price:70000},
 {name:"OPPO Find X7",brand:"OPPO",price:55000},
-
 {name:"OPPO Reno 15 Pro",brand:"OPPO",price:50000},
 {name:"OPPO Reno 15",brand:"OPPO",price:35000},
 {name:"OPPO Reno 14 Pro",brand:"OPPO",price:45000},
@@ -750,7 +756,6 @@ const phones = [
 {name:"OPPO Reno 12",brand:"OPPO",price:28000},
 {name:"OPPO Reno 11 Pro",brand:"OPPO",price:32000},
 {name:"OPPO Reno 11",brand:"OPPO",price:26000},
-
 {name:"OPPO F29 Pro",brand:"OPPO",price:30000},
 {name:"OPPO F27 Pro+",brand:"OPPO",price:28000},
 {name:"OPPO F27",brand:"OPPO",price:24000},
@@ -764,12 +769,10 @@ const phones = [
 {name:"realme GT 6T",brand:"realme",price:28000},
 {name:"realme GT 5",brand:"realme",price:30000},
 {name:"realme GT 3",brand:"realme",price:26000},
-
 {name:"realme P4 Pro",brand:"realme",price:28000},
 {name:"realme P4",brand:"realme",price:22000},
 {name:"realme P3 Pro",brand:"realme",price:25000},
 {name:"realme P3",brand:"realme",price:20000},
-
 {name:"realme 14 Pro+",brand:"realme",price:30000},
 {name:"realme 14 Pro",brand:"realme",price:25000},
 {name:"realme 14",brand:"realme",price:20000},
@@ -787,13 +790,11 @@ const phones = [
 {name:"iQOO 12",brand:"iQOO",price:45000},
 {name:"iQOO 11",brand:"iQOO",price:40000},
 {name:"iQOO 10",brand:"iQOO",price:35000},
-
 {name:"iQOO Neo 10",brand:"iQOO",price:35000},
 {name:"iQOO Neo 10R",brand:"iQOO",price:30000},
 {name:"iQOO Neo 9 Pro",brand:"iQOO",price:30000},
 {name:"iQOO Neo 9",brand:"iQOO",price:26000},
 {name:"iQOO Neo 7 Pro",brand:"iQOO",price:24000},
-
 {name:"iQOO Z10",brand:"iQOO",price:22000},
 {name:"iQOO Z9",brand:"iQOO",price:18000},
 {name:"iQOO Z9x",brand:"iQOO",price:14000},
@@ -852,51 +853,91 @@ const phones = [
 ];
 
 /* =========================================================
-   FUNCTIONS
+   STORAGE
 ========================================================= */
 
-let selectedBrand="All";
+const storageOptions=[
+{gb:128,label:"128 GB",multiplier:0.92},
+{gb:256,label:"256 GB",multiplier:1},
+{gb:512,label:"512 GB",multiplier:1.14},
+{gb:1024,label:"1 TB",multiplier:1.30}
+];
+
+function storageMultiplier(gb){
+
+const item=
+storageOptions.find(s=>s.gb===Number(gb));
+
+return item ? item.multiplier : 1;
+
+}
 
 function money(n){
-return "₹"+Math.round(n).toLocaleString("en-IN");
+
+return "₹"+
+Math.round(n).toLocaleString("en-IN");
+
 }
 
-function usedPrice(price){
-return Math.round(price*0.62);
+function usedPrice(price,storage=256){
+
+return Math.round(
+price*0.62*storageMultiplier(storage)
+);
+
 }
 
-function conditionPrices(price){
+function conditionPrices(price,storage=256){
 
-const used=usedPrice(price);
+const used=
+usedPrice(price,storage);
 
 return{
+
 excellent:Math.round(used*1.12),
+
 good:Math.round(used),
+
 fair:Math.round(used*.82)
+
 };
 
 }
 
-function googleSearchURL(name){
+/* =========================================================
+   SEARCH LINKS
+========================================================= */
+
+function googleSearchURL(name,storage){
 
 return "https://www.google.com/search?q="+
-encodeURIComponent(name+" used price India second hand");
+encodeURIComponent(
+name+" "+storage+"GB used price India"
+);
 
 }
 
-function amazonSearchURL(name){
+function amazonSearchURL(name,storage){
 
 return "https://www.amazon.in/s?k="+
-encodeURIComponent(name);
+encodeURIComponent(
+name+" "+storage+"GB"
+);
 
 }
 
-function flipkartSearchURL(name){
+function flipkartSearchURL(name,storage){
 
 return "https://www.flipkart.com/search?q="+
-encodeURIComponent(name);
+encodeURIComponent(
+name+" "+storage+"GB"
+);
 
 }
+
+/* =========================================================
+   BRANDS
+========================================================= */
 
 function createBrands(){
 
@@ -919,9 +960,14 @@ ${b}
 
 }
 
+/* =========================================================
+   DEAL PHONE LIST
+========================================================= */
+
 function createDealPhoneList(){
 
-const select=document.getElementById("dealPhone");
+const select=
+document.getElementById("dealPhone");
 
 select.innerHTML=
 '<option value="">Select a phone</option>'+
@@ -934,6 +980,52 @@ ${phone.name} — ${phone.brand}
 `).join("");
 
 }
+
+/* =========================================================
+   DEAL STORAGE
+========================================================= */
+
+function updateDealStorage(){
+
+const index=
+document.getElementById("dealPhone").value;
+
+const storage=
+document.getElementById("dealStorage");
+
+if(index==="")return;
+
+const phone=phones[index];
+
+let options=
+storageOptions;
+
+if(phone.name.toLowerCase().includes("iphone")){
+
+options=[
+{gb:128,label:"128 GB",multiplier:.92},
+{gb:256,label:"256 GB",multiplier:1},
+{gb:512,label:"512 GB",multiplier:1.14},
+{gb:1024,label:"1 TB",multiplier:1.30}
+];
+
+}
+
+storage.innerHTML=
+options.map(s=>`
+
+<option value="${s.gb}"
+${s.gb===256?"selected":""}>
+${s.label}
+</option>
+
+`).join("");
+
+}
+
+/* =========================================================
+   BRAND FILTER
+========================================================= */
 
 function selectBrand(brand,button){
 
@@ -949,6 +1041,10 @@ renderPhones();
 
 }
 
+/* =========================================================
+   QUICK SEARCH
+========================================================= */
+
 function quickSearch(name){
 
 document.getElementById("search").value=name;
@@ -959,7 +1055,8 @@ document
 .querySelectorAll("#brands .brand")
 .forEach(b=>b.classList.remove("active"));
 
-const first=document.querySelector("#brands .brand");
+const first=
+document.querySelector("#brands .brand");
 
 if(first){
 first.classList.add("active");
@@ -975,6 +1072,10 @@ behavior:"smooth"
 
 }
 
+/* =========================================================
+   PHONE RENDER
+========================================================= */
+
 function renderPhones(){
 
 const query=
@@ -986,7 +1087,8 @@ document.getElementById("search")
 const sort=
 document.getElementById("sort").value;
 
-let list=phones.filter(phone=>{
+let list=
+phones.filter(phone=>{
 
 const matchesSearch=
 phone.name.toLowerCase().includes(query) ||
@@ -996,31 +1098,45 @@ const matchesBrand=
 selectedBrand==="All" ||
 phone.brand===selectedBrand;
 
-return matchesSearch && matchesBrand;
+return matchesSearch &&
+matchesBrand;
 
 });
 
 if(sort==="low"){
+
 list.sort(
-(a,b)=>usedPrice(a.price)-usedPrice(b.price)
+(a,b)=>
+usedPrice(a.price,128)-
+usedPrice(b.price,128)
 );
+
 }
 
 if(sort==="high"){
+
 list.sort(
-(a,b)=>usedPrice(b.price)-usedPrice(a.price)
+(a,b)=>
+usedPrice(b.price,128)-
+usedPrice(a.price,128)
 );
+
 }
 
 if(sort==="az"){
+
 list.sort(
-(a,b)=>a.name.localeCompare(b.name)
+(a,b)=>
+a.name.localeCompare(b.name)
 );
+
 }
 
 document.getElementById("count").textContent=
 list.length+
-(list.length===1?" phone found":" phones found");
+(list.length===1
+?" phone found"
+:" phones found");
 
 const results=
 document.getElementById("results");
@@ -1045,9 +1161,26 @@ return;
 
 }
 
-results.innerHTML=list.map(phone=>{
+results.innerHTML=
+list.map(phone=>
+createPhoneCard(phone)
+).join("");
 
-const p=conditionPrices(phone.price);
+}
+
+/* =========================================================
+   PHONE CARD
+========================================================= */
+
+function createPhoneCard(phone){
+
+const defaultStorage=256;
+
+const p=
+conditionPrices(
+phone.price,
+defaultStorage
+);
 
 return`
 
@@ -1059,54 +1192,87 @@ return`
 ${phone.brand}
 </div>
 
-<div class="price">
+<div class="storage">
+
+${storageOptions.map(s=>`
+
+<button
+class="${s.gb===256?"active":""}"
+onclick="changeCardStorage(this,'${phone.name.replace(/'/g,"\\'")}',${s.gb})">
+
+${s.label}
+
+</button>
+
+`).join("")}
+
+</div>
+
+<div class="price"
+id="price-${safeId(phone.name)}">
+
 ${money(p.good)}
+
 </div>
 
 <div class="price-label">
-Estimated used price — Good condition
+Estimated used price
 </div>
 
-<div class="range">
+<div class="range"
+id="range-${safeId(phone.name)}">
 
 Excellent: ${money(p.excellent)}<br>
-
 Good: ${money(p.good)}<br>
-
 Fair: ${money(p.fair)}
 
+</div>
+
+<div class="storage-note">
+Prices change according to selected storage.
 </div>
 
 <button
 class="view"
 onclick="showPhone('${phone.name.replace(/'/g,"\\'")}')">
+
 Check Deal
+
 </button>
 
 <div class="search-links">
 
 <a
 class="search-btn"
-href="${googleSearchURL(phone.name)}"
+id="google-${safeId(phone.name)}"
+href="${googleSearchURL(phone.name,256)}"
 target="_blank"
 rel="noopener">
+
 🔎 Google Listings
+
 </a>
 
 <a
 class="search-btn"
-href="${amazonSearchURL(phone.name)}"
+id="amazon-${safeId(phone.name)}"
+href="${amazonSearchURL(phone.name,256)}"
 target="_blank"
 rel="noopener">
+
 🛒 Amazon Search
+
 </a>
 
 <a
 class="search-btn"
-href="${flipkartSearchURL(phone.name)}"
+id="flipkart-${safeId(phone.name)}"
+href="${flipkartSearchURL(phone.name,256)}"
 target="_blank"
 rel="noopener">
+
 🛍️ Flipkart Search
+
 </a>
 
 </div>
@@ -1115,14 +1281,91 @@ rel="noopener">
 
 `;
 
-}).join("");
+}
+
+/* =========================================================
+   SAFE ID
+========================================================= */
+
+function safeId(name){
+
+return name
+.toLowerCase()
+.replace(/[^a-z0-9]+/g,"-");
 
 }
+
+/* =========================================================
+   CARD STORAGE CHANGE
+========================================================= */
+
+function changeCardStorage(button,name,storage){
+
+const card=button.closest(".phone");
+
+card
+.querySelectorAll(".storage button")
+.forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+
+const phone=
+phones.find(p=>p.name===name);
+
+if(!phone)return;
+
+const prices=
+conditionPrices(
+phone.price,
+storage
+);
+
+card.querySelector(".price").textContent=
+money(prices.good);
+
+card.querySelector(".range").innerHTML=`
+
+Excellent: ${money(prices.excellent)}<br>
+Good: ${money(prices.good)}<br>
+Fair: ${money(prices.fair)}
+
+`;
+
+card.querySelector(".storage-note").textContent=
+"Estimated price for "+storageLabel(storage)+".";
+
+card.querySelector(".search-links a:nth-child(1)").href=
+googleSearchURL(phone.name,storage);
+
+card.querySelector(".search-links a:nth-child(2)").href=
+amazonSearchURL(phone.name,storage);
+
+card.querySelector(".search-links a:nth-child(3)").href=
+flipkartSearchURL(phone.name,storage);
+
+}
+
+function storageLabel(storage){
+
+if(Number(storage)===1024)return "1 TB";
+
+return storage+" GB";
+
+}
+
+/* =========================================================
+   DEAL CHECKER
+========================================================= */
 
 function checkDeal(){
 
 const index=
 document.getElementById("dealPhone").value;
+
+const storage=
+Number(
+document.getElementById("dealStorage").value
+);
 
 const asking=
 Number(
@@ -1159,12 +1402,17 @@ return;
 
 }
 
-const phone=phones[index];
+const phone=
+phones[index];
 
 const prices=
-conditionPrices(phone.price);
+conditionPrices(
+phone.price,
+storage
+);
 
-let fairValue=prices.good;
+let fairValue=
+prices.good;
 
 if(condition==="excellent"){
 fairValue=prices.excellent;
@@ -1177,10 +1425,23 @@ fairValue=prices.fair;
 const percentage=
 (asking/fairValue)*100;
 
+const storageText=
+storage===1024
+?"1 TB"
+:storage+" GB";
+
 if(percentage<=85){
 
 result.innerHTML=
-"🟢 GREAT DEAL!<br><small>The asking price looks very attractive.</small>";
+"🟢 GREAT DEAL!<br>"+
+"<small>"+
+phone.name+
+" • "+
+storageText+
+"<br>"+
+"Estimated value: "+
+money(fairValue)+
+"</small>";
 
 result.classList.add("deal-good");
 
@@ -1189,7 +1450,15 @@ result.classList.add("deal-good");
 else if(percentage<=100){
 
 result.innerHTML=
-"🟢 GOOD DEAL!<br><small>The asking price looks reasonable.</small>";
+"🟢 GOOD DEAL!<br>"+
+"<small>"+
+phone.name+
+" • "+
+storageText+
+"<br>"+
+"Estimated value: "+
+money(fairValue)+
+"</small>";
 
 result.classList.add("deal-good");
 
@@ -1198,7 +1467,15 @@ result.classList.add("deal-good");
 else if(percentage<=115){
 
 result.innerHTML=
-"🟡 FAIR PRICE<br><small>You may be able to negotiate.</small>";
+"🟡 FAIR PRICE<br>"+
+"<small>"+
+phone.name+
+" • "+
+storageText+
+"<br>"+
+"Estimated value: "+
+money(fairValue)+
+"</small>";
 
 result.classList.add("deal-fair");
 
@@ -1207,13 +1484,25 @@ result.classList.add("deal-fair");
 else{
 
 result.innerHTML=
-"🔴 TOO EXPENSIVE<br><small>Try negotiating or compare another phone.</small>";
+"🔴 TOO EXPENSIVE<br>"+
+"<small>"+
+phone.name+
+" • "+
+storageText+
+"<br>"+
+"Estimated value: "+
+money(fairValue)+
+"</small>";
 
 result.classList.add("deal-bad");
 
 }
 
 }
+
+/* =========================================================
+   QUICK CARD DEAL
+========================================================= */
 
 function showPhone(name){
 
@@ -1222,19 +1511,45 @@ phones.find(p=>p.name===name);
 
 if(!phone)return;
 
+const storageText=
+prompt(
+"Enter storage: 128, 256, 512 or 1024 GB",
+"256"
+);
+
+if(storageText===null)return;
+
+const storage=
+Number(storageText);
+
+if(![128,256,512,1024].includes(storage)){
+
+alert(
+"Please enter 128, 256, 512 or 1024."
+);
+
+return;
+
+}
+
 const p=
-conditionPrices(phone.price);
+conditionPrices(
+phone.price,
+storage
+);
 
 const asking=
 prompt(
 "Enter seller's asking price for "+
 phone.name+
+" "+storageLabel(storage)+
 " (₹):"
 );
 
 if(asking===null)return;
 
-const value=Number(asking);
+const value=
+Number(asking);
 
 if(!value || value<=0){
 
@@ -1254,16 +1569,19 @@ if(percentage<=85){
 message="🟢 GREAT DEAL!";
 
 }
+
 else if(percentage<=100){
 
 message="🟢 GOOD DEAL!";
 
 }
+
 else if(percentage<=115){
 
 message="🟡 FAIR PRICE";
 
 }
+
 else{
 
 message="🔴 TOO EXPENSIVE";
@@ -1271,16 +1589,24 @@ message="🔴 TOO EXPENSIVE";
 }
 
 alert(
+
 message+
 "\n\n"+
 phone.name+
+" • "+
+storageLabel(storage)+
 "\n\nEstimated good-condition value: "+
 money(p.good)+
 "\nSeller asking: "+
 money(value)
+
 );
 
 }
+
+/* =========================================================
+   START
+========================================================= */
 
 createBrands();
 
