@@ -6,15 +6,13 @@
 
 <title>RateMyDeal - Used Phone Price & Deal Checker India</title>
 
-<meta name="description" content="Search popular phones in India, check estimated used prices and find current second-hand phone listings with Google search.">
+<meta name="description" content="Search popular phones in India, check estimated used prices and compare current phone prices on Google, Amazon and Flipkart.">
 <meta name="keywords" content="used phone price India, second hand phone price, phone resale value, iPhone resale price, Samsung used phone price, OnePlus resale value, used mobile price">
 
 <link rel="canonical" href="https://agupta732-cyber.github.io/ratemydeal/">
 
 <style>
-*{
-box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
 margin:0;
@@ -47,8 +45,7 @@ margin:auto;
 padding:20px 15px;
 }
 
-.searchbox,
-.info{
+.searchbox,.info{
 background:white;
 border-radius:16px;
 padding:20px;
@@ -62,8 +59,7 @@ grid-template-columns:1fr 220px;
 gap:12px;
 }
 
-input,
-select{
+input,select{
 width:100%;
 padding:13px;
 border:1px solid #d7dce5;
@@ -88,8 +84,7 @@ cursor:pointer;
 font-size:14px;
 }
 
-.brand:hover,
-.brand.active{
+.brand:hover,.brand.active{
 background:#2563eb;
 color:white;
 border-color:#2563eb;
@@ -158,23 +153,40 @@ margin-top:5px;
 background:#1d4ed8;
 }
 
-.google-btn{
-display:block;
-text-align:center;
-text-decoration:none;
-background:#fff;
-color:#172554;
-border:1px solid #cfd6e3;
-padding:10px 12px;
-border-radius:9px;
-font-weight:600;
-font-size:14px;
+.search-links{
+display:grid;
+grid-template-columns:1fr;
+gap:7px;
 margin-top:9px;
 }
 
-.google-btn:hover{
+.search-btn{
+display:block;
+text-align:center;
+text-decoration:none;
+padding:10px 8px;
+border-radius:9px;
+font-weight:600;
+font-size:13px;
+border:1px solid #d5dbe5;
+background:white;
+color:#172554;
+}
+
+.search-btn:hover{
 background:#f1f5f9;
 border-color:#2563eb;
+}
+
+.deal-form{
+display:grid;
+grid-template-columns:1fr 1fr 1fr 160px;
+gap:12px;
+margin-top:15px;
+}
+
+.deal-form .view{
+margin-top:0;
 }
 
 .deal-result{
@@ -203,17 +215,6 @@ background:#fee2e2;
 color:#991b1b;
 }
 
-.deal-form{
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-gap:12px;
-margin-top:15px;
-}
-
-.deal-form .view{
-margin-top:0;
-}
-
 .empty{
 background:white;
 padding:30px;
@@ -229,25 +230,27 @@ color:#667085;
 font-size:13px;
 }
 
-footer a{
-color:#2563eb;
-text-decoration:none;
-}
-
-@media(max-width:900px){
+@media(max-width:950px){
 .results{
 grid-template-columns:repeat(3,1fr);
+}
+
+.deal-form{
+grid-template-columns:1fr 1fr;
 }
 }
 
 @media(max-width:650px){
-.controls,
-.deal-form{
+.controls{
 grid-template-columns:1fr;
 }
 
 .results{
 grid-template-columns:repeat(2,1fr);
+}
+
+.deal-form{
+grid-template-columns:1fr;
 }
 }
 
@@ -268,7 +271,7 @@ font-size:25px;
 <header>
 <div class="logo">📱 RateMyDeal</div>
 <p>
-Check used phone prices, resale value and whether a second-hand phone deal is worth buying.
+Check used phone prices, resale value and compare phone deals before buying.
 </p>
 </header>
 
@@ -363,8 +366,8 @@ Check My Deal
 <h2>How RateMyDeal Works</h2>
 
 <p>
-Search for your phone, check the estimated used price and compare the seller's asking price.
-You can also use the Google search button to find current listings and compare prices.
+Search for a phone, check its estimated used price and compare the seller's asking price.
+You can also search Google, Amazon and Flipkart for current listings and prices.
 </p>
 
 <h3>Before buying a used phone</h3>
@@ -374,13 +377,13 @@ You can also use the Google search button to find current listings and compare p
 <li>Check battery health.</li>
 <li>Test the display and cameras.</li>
 <li>Check charging and speakers.</li>
-<li>Confirm the phone is not carrier or account locked.</li>
+<li>Confirm the phone is not account locked.</li>
 <li>Compare several listings before paying.</li>
 </ul>
 
 <p>
-<strong>Important:</strong> Prices shown by RateMyDeal are estimates and can vary depending on
-storage, age, condition, warranty, accessories and location.
+<strong>Important:</strong> RateMyDeal prices are estimates. Actual prices vary according to
+storage, condition, age, warranty, accessories and location.
 </p>
 
 </section>
@@ -388,11 +391,9 @@ storage, age, condition, warranty, accessories and location.
 </main>
 
 <footer>
-
 <p>
 © 2026 RateMyDeal. Used phone prices are estimates for comparison purposes.
 </p>
-
 </footer>
 
 <script>
@@ -582,21 +583,28 @@ fair:Math.round(used*.82)
 
 }
 
-function googleSearchURL(phoneName){
+function googleSearchURL(name){
+return "https://www.google.com/search?q="+
+encodeURIComponent(name+" used price India second hand");
+}
 
-const query=encodeURIComponent(
-phoneName+" used price India second hand"
-);
+function amazonSearchURL(name){
+return "https://www.amazon.in/s?k="+
+encodeURIComponent(name);
+}
 
-return "https://www.google.com/search?q="+query;
-
+function flipkartSearchURL(name){
+return "https://www.flipkart.com/search?q="+
+encodeURIComponent(name);
 }
 
 function createBrands(){
 
 const brands=["All",...new Set(phones.map(p=>p.brand))];
 
-document.getElementById("brands").innerHTML=brands.map(b=>`
+document.getElementById("brands").innerHTML=
+
+brands.map(b=>`
 
 <button
 class="brand ${b==="All"?"active":""}"
@@ -650,9 +658,7 @@ document
 
 const first=document.querySelector("#brands .brand");
 
-if(first){
-first.classList.add("active");
-}
+if(first) first.classList.add("active");
 
 renderPhones();
 
@@ -665,14 +671,12 @@ document
 function renderPhones(){
 
 const query=
-document.getElementById("search")
-.value
+document.getElementById("search").value
 .toLowerCase()
 .trim();
 
 const sort=
-document.getElementById("sort")
-.value;
+document.getElementById("sort").value;
 
 let list=phones.filter(phone=>{
 
@@ -704,13 +708,8 @@ if(!list.length){
 results.innerHTML=`
 
 <div class="empty">
-
 <h3>No phone found</h3>
-
-<p>
-Try another phone name, model or brand.
-</p>
-
+<p>Try another phone name, model or brand.</p>
 </div>
 
 `;
@@ -722,8 +721,6 @@ return;
 results.innerHTML=list.map(phone=>{
 
 const p=conditionPrices(phone.price);
-
-const googleURL=googleSearchURL(phone.name);
 
 return`
 
@@ -746,9 +743,7 @@ Estimated used price — Good condition
 <div class="range">
 
 Excellent: ${money(p.excellent)}<br>
-
 Good: ${money(p.good)}<br>
-
 Fair: ${money(p.fair)}
 
 </div>
@@ -759,13 +754,33 @@ onclick="showPhone('${phone.name.replace(/'/g,"\\'")}')">
 Check Deal
 </button>
 
+<div class="search-links">
+
 <a
-class="google-btn"
-href="${googleURL}"
+class="search-btn"
+href="${googleSearchURL(phone.name)}"
 target="_blank"
 rel="noopener">
-🔎 Search Current Listings
+🔎 Google Listings
 </a>
+
+<a
+class="search-btn"
+href="${amazonSearchURL(phone.name)}"
+target="_blank"
+rel="noopener">
+🛒 Amazon Search
+</a>
+
+<a
+class="search-btn"
+href="${flipkartSearchURL(phone.name)}"
+target="_blank"
+rel="noopener">
+🛍️ Flipkart Search
+</a>
+
+</div>
 
 </article>
 
@@ -777,8 +792,7 @@ rel="noopener">
 
 function checkDeal(){
 
-const index=
-document.getElementById("dealPhone").value;
+const index=document.getElementById("dealPhone").value;
 
 const asking=
 Number(document.getElementById("askingPrice").value);
@@ -793,22 +807,16 @@ result.className="deal-result";
 
 if(index===""){
 
-result.innerHTML=
-"⚠️ Please select a phone.";
-
+result.innerHTML="⚠️ Please select a phone.";
 result.classList.add("deal-fair");
-
 return;
 
 }
 
 if(!asking || asking<=0){
 
-result.innerHTML=
-"⚠️ Please enter the seller's asking price.";
-
+result.innerHTML="⚠️ Please enter the seller's asking price.";
 result.classList.add("deal-fair");
-
 return;
 
 }
@@ -825,8 +833,7 @@ fairValue=prices.excellent;
 if(condition==="fair")
 fairValue=prices.fair;
 
-const percentage=
-(asking/fairValue)*100;
+const percentage=(asking/fairValue)*100;
 
 if(percentage<=85){
 
@@ -865,19 +872,15 @@ result.classList.add("deal-bad");
 
 function showPhone(name){
 
-const phone=
-phones.find(p=>p.name===name);
+const phone=phones.find(p=>p.name===name);
 
 if(!phone)return;
 
-const p=
-conditionPrices(phone.price);
+const p=conditionPrices(phone.price);
 
-const asking=
-prompt(
+const asking=prompt(
 "Enter seller's asking price for "+
-phone.name+
-" (₹):"
+phone.name+" (₹):"
 );
 
 if(asking===null)return;
@@ -887,13 +890,11 @@ const value=Number(asking);
 if(!value || value<=0){
 
 alert("Please enter a valid price.");
-
 return;
 
 }
 
-const percentage=
-(value/p.good)*100;
+const percentage=(value/p.good)*100;
 
 if(percentage<=85){
 
@@ -947,9 +948,7 @@ money(value)
 }
 
 createBrands();
-
 createDealPhoneList();
-
 renderPhones();
 
 </script>
