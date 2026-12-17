@@ -320,6 +320,52 @@ button:hover{
   background:#f8fbff;
 }
 
+.history-chart{
+  margin-top:15px;
+}
+
+.history-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:10px 0;
+}
+
+.history-year{
+  width:48px;
+  font-size:13px;
+  color:#64748b;
+  flex-shrink:0;
+}
+
+.history-track{
+  flex:1;
+  height:25px;
+  background:#e5e7eb;
+  border-radius:6px;
+  overflow:hidden;
+}
+
+.history-bar{
+  height:25px;
+  border-radius:6px;
+  background:#2563eb;
+}
+
+.history-price{
+  font-weight:bold;
+  font-size:13px;
+  min-width:85px;
+  text-align:right;
+}
+
+.trend-box{
+  padding:12px;
+  border-radius:9px;
+  background:#f8fafc;
+  margin-top:12px;
+}
+
 .specs{
   margin-top:10px;
   padding:14px;
@@ -418,7 +464,6 @@ footer{
   <div id="favoritesResult"></div>
 </div>
 
-<!-- RECENTLY VIEWED -->
 <div class="card">
   <h2>🕘 Recently Viewed Phones</h2>
 
@@ -435,6 +480,18 @@ footer{
   </button>
 
   <div id="recentResult"></div>
+</div>
+
+<div class="card">
+  <h2>📈 Price History & Trend</h2>
+
+  <p class="small">
+    See an estimated historical used-price trend for popular phones.
+  </p>
+
+  <select id="historyPhone" onchange="showPriceHistory()"></select>
+
+  <div id="priceHistoryResult"></div>
 </div>
 
 <div class="card">
@@ -936,9 +993,7 @@ function favoriteButton(name){
     <button
       class="favorite-btn ${saved?"saved":""}"
       onclick="toggleFavorite('${name.replace(/'/g,"\\'")}')">
-
       ${saved ? "⭐ Saved to Favorites" : "☆ Save to Favorites"}
-
     </button>
   `;
 }
@@ -982,15 +1037,11 @@ function showFavorites(){
 
             <div class="phone-card">
 
-              <div class="phone-brand">
-                ${p.brand}
-              </div>
+              <div class="phone-brand">${p.brand}</div>
 
               <h3>${p.name}</h3>
 
-              <div class="price">
-                ${money(price)}
-              </div>
+              <div class="price">${money(price)}</div>
 
               <div class="score ${scoreClass(score)}">
                 ⭐ Value Score: ${score}/100
@@ -1027,9 +1078,7 @@ function clearFavorites(){
 
     favorites=[];
 
-    localStorage.removeItem(
-      "ratemydealFavorites"
-    );
+    localStorage.removeItem("ratemydealFavorites");
 
     renderPhones();
     showBestDeals();
@@ -1100,15 +1149,11 @@ function showRecentlyViewed(){
 
             <div class="phone-card recent-card">
 
-              <div class="phone-brand">
-                ${p.brand}
-              </div>
+              <div class="phone-brand">${p.brand}</div>
 
               <h3>${p.name}</h3>
 
-              <div class="price">
-                ${money(price)}
-              </div>
+              <div class="price">${money(price)}</div>
 
               <div class="score ${scoreClass(score)}">
                 ⭐ Value Score: ${score}/100
@@ -1272,6 +1317,131 @@ function dealScore(phone){
   else if(price<=40000) deal+=2;
 
   return Math.min(100,deal);
+}
+
+/* ================= PRICE HISTORY ================= */
+
+function showPriceHistory(){
+
+  const name=document.getElementById("historyPhone").value;
+  const phone=phones.find(p=>p.name===name);
+  const box=document.getElementById("priceHistoryResult");
+
+  if(!phone){
+    box.innerHTML="";
+    return;
+  }
+
+  const currentYear=new Date().getFullYear();
+
+  const history=[];
+
+  for(let i=5;i>=0;i--){
+
+    const year=currentYear-i;
+    const age=currentYear-year;
+
+    let factor=1;
+
+    if(age===0) factor=1;
+    else if(age===1) factor=1.08;
+    else if(age===2) factor=1.16;
+    else if(age===3) factor=1.25;
+    else if(age===4) factor=1.35;
+    else factor=1.45;
+
+    const estimated=usedPrice(phone,128)*factor;
+
+    history.push({
+      year:year,
+      price:estimated
+    });
+  }
+
+  const maxPrice=Math.max(
+    ...history.map(x=>x.price)
+  );
+
+  const currentPrice=usedPrice(phone,128);
+  const oldestPrice=history[0].price;
+
+  const drop=Math.round(
+    ((oldestPrice-currentPrice)/oldestPrice)*100
+  );
+
+  let trendText="";
+
+  if(drop>=30){
+    trendText="📉 Strong depreciation. The phone has become significantly cheaper over time.";
+  }else if(drop>=15){
+    trendText="📉 Moderate depreciation. The used price has fallen steadily.";
+  }else{
+    trendText="📊 Relatively stable estimated price trend.";
+  }
+
+  box.innerHTML=`
+
+    <div class="result">
+
+      <h3>📱 ${phone.name}</h3>
+
+      <p>
+        Current estimated used price:
+        <b>${money(currentPrice)}</b>
+      </p>
+
+      <div class="trend-box">
+        <b>${trendText}</b>
+      </div>
+
+      <div class="history-chart">
+
+        ${history.map(item=>{
+
+          const width=Math.max(
+            15,
+            Math.round((item.price/maxPrice)*100)
+          );
+
+          return `
+
+            <div class="history-row">
+
+              <div class="history-year">
+                ${item.year}
+              </div>
+
+              <div class="history-track">
+
+                <div
+                  class="history-bar"
+                  style="width:${width}%">
+                </div>
+
+              </div>
+
+              <div class="history-price">
+                ${money(item.price)}
+              </div>
+
+            </div>
+
+          `;
+
+        }).join("")}
+
+      </div>
+
+      <p class="small">
+        📌 Estimated price history is generated from the RateMyDeal
+        pricing model. It is not live historical marketplace data.
+        Actual resale prices can vary by condition, battery health,
+        storage, seller and location.
+      </p>
+
+    </div>
+
+  `;
 }
 
 /* ================= BEST DEALS ================= */
@@ -1528,7 +1698,10 @@ function showPhoneDetails(name){
     `;
 
     document.getElementById("phoneDetails")
-      .scrollIntoView({behavior:"smooth",block:"start"});
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
 
     return;
   }
@@ -1593,7 +1766,10 @@ function showPhoneDetails(name){
   `;
 
   document.getElementById("phoneDetails")
-    .scrollIntoView({behavior:"smooth",block:"start"});
+    .scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
 }
 
 function shareWhatsApp(name){
@@ -2090,6 +2266,7 @@ function populateSelects(){
   const age=document.getElementById("agePhone");
   const c1=document.getElementById("comparePhone1");
   const c2=document.getElementById("comparePhone2");
+  const history=document.getElementById("historyPhone");
 
   phones.forEach(p=>{
 
@@ -2097,6 +2274,7 @@ function populateSelects(){
     age.add(new Option(p.name,p.name));
     c1.add(new Option(p.name,p.name));
     c2.add(new Option(p.name,p.name));
+    history.add(new Option(p.name,p.name));
 
   });
 
@@ -2105,6 +2283,8 @@ function populateSelects(){
 
   deal.value="iPhone 13";
   age.value="iPhone 13";
+
+  history.value="iPhone 13";
 
   const yearSelect=document.getElementById("purchaseYear");
   const currentYear=new Date().getFullYear();
@@ -2121,6 +2301,7 @@ function populateSelects(){
   showBestDeals();
   showFavorites();
   showRecentlyViewed();
+  showPriceHistory();
 }
 
 function showTopScores(){
