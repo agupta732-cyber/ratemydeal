@@ -308,6 +308,18 @@ button:hover{
   color:#92400e;
 }
 
+.recent-btn{
+  width:100%;
+  background:#eff6ff;
+  color:#1d4ed8;
+  margin-top:6px;
+}
+
+.recent-card{
+  border:2px solid #dbeafe;
+  background:#f8fbff;
+}
+
 .specs{
   margin-top:10px;
   padding:14px;
@@ -388,7 +400,6 @@ footer{
   </div>
 </div>
 
-<!-- NEW FAVORITES FEATURE -->
 <div class="card">
   <h2>⭐ My Favorite Phones</h2>
 
@@ -405,6 +416,25 @@ footer{
   </button>
 
   <div id="favoritesResult"></div>
+</div>
+
+<!-- RECENTLY VIEWED -->
+<div class="card">
+  <h2>🕘 Recently Viewed Phones</h2>
+
+  <p class="small">
+    Quickly find phones you recently checked on RateMyDeal.
+  </p>
+
+  <button class="recent-btn" onclick="showRecentlyViewed()">
+    🕘 Show Recently Viewed
+  </button>
+
+  <button onclick="clearRecentlyViewed()">
+    Clear History
+  </button>
+
+  <div id="recentResult"></div>
 </div>
 
 <div class="card">
@@ -883,13 +913,9 @@ function isFavorite(name){
 function toggleFavorite(name){
 
   if(isFavorite(name)){
-
     favorites=favorites.filter(x=>x!==name);
-
   }else{
-
     favorites.push(name);
-
   }
 
   localStorage.setItem(
@@ -993,7 +1019,6 @@ function showFavorites(){
 function clearFavorites(){
 
   if(!favorites.length){
-
     showFavorites();
     return;
   }
@@ -1009,6 +1034,122 @@ function clearFavorites(){
     renderPhones();
     showBestDeals();
     showFavorites();
+  }
+}
+
+/* ================= RECENTLY VIEWED ================= */
+
+let recentlyViewed=JSON.parse(
+  localStorage.getItem("ratemydealRecentlyViewed")||"[]"
+);
+
+function addRecentlyViewed(name){
+
+  recentlyViewed=recentlyViewed.filter(
+    x=>x!==name
+  );
+
+  recentlyViewed.unshift(name);
+
+  recentlyViewed=recentlyViewed.slice(0,8);
+
+  localStorage.setItem(
+    "ratemydealRecentlyViewed",
+    JSON.stringify(recentlyViewed)
+  );
+
+  showRecentlyViewed();
+}
+
+function showRecentlyViewed(){
+
+  const box=document.getElementById("recentResult");
+
+  if(!recentlyViewed.length){
+
+    box.innerHTML=`
+      <div class="result">
+        <b>No recently viewed phones yet.</b>
+        <p class="small">
+          Open a phone using "View Details" and it will appear here.
+        </p>
+      </div>
+    `;
+
+    return;
+  }
+
+  const recentPhones=recentlyViewed
+    .map(name=>phones.find(p=>p.name===name))
+    .filter(Boolean);
+
+  box.innerHTML=`
+
+    <div class="result">
+
+      <h3>🕘 Recently Viewed (${recentPhones.length})</h3>
+
+      <div class="grid">
+
+        ${recentPhones.map(p=>{
+
+          const price=usedPrice(p,128);
+          const score=valueScore(p);
+
+          return `
+
+            <div class="phone-card recent-card">
+
+              <div class="phone-brand">
+                ${p.brand}
+              </div>
+
+              <h3>${p.name}</h3>
+
+              <div class="price">
+                ${money(price)}
+              </div>
+
+              <div class="score ${scoreClass(score)}">
+                ⭐ Value Score: ${score}/100
+              </div>
+
+              <button class="details-btn"
+                onclick="showPhoneDetails('${p.name.replace(/'/g,"\\'")}')">
+                📋 View Details
+              </button>
+
+              ${favoriteButton(p.name)}
+
+            </div>
+
+          `;
+
+        }).join("")}
+
+      </div>
+
+    </div>
+
+  `;
+}
+
+function clearRecentlyViewed(){
+
+  if(!recentlyViewed.length){
+    showRecentlyViewed();
+    return;
+  }
+
+  if(confirm("Clear recently viewed phones?")){
+
+    recentlyViewed=[];
+
+    localStorage.removeItem(
+      "ratemydealRecentlyViewed"
+    );
+
+    showRecentlyViewed();
   }
 }
 
@@ -1372,12 +1513,17 @@ function showPhoneDetails(name){
   const phone=phones.find(p=>p.name===name);
   const spec=phoneSpecs[name];
 
-  if(!phone||!spec){
+  if(!phone)return;
+
+  addRecentlyViewed(name);
+
+  if(!spec){
 
     document.getElementById("phoneDetails").innerHTML=`
       <div class="card">
         <h2>📱 ${name}</h2>
         <p>Detailed specifications are not available yet for this phone.</p>
+        ${favoriteButton(name)}
       </div>
     `;
 
@@ -1974,6 +2120,7 @@ function populateSelects(){
   showTopScores();
   showBestDeals();
   showFavorites();
+  showRecentlyViewed();
 }
 
 function showTopScores(){
