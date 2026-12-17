@@ -6,7 +6,7 @@
 
 <title>RateMyDeal - Used Phone Price & Deal Checker India</title>
 
-<meta name="description" content="Search hundreds of phones in India, compare used phone prices, compare two phones, check phone age, budget and estimated city prices.">
+<meta name="description" content="Search hundreds of phones in India, compare used phone prices, compare two phones, check target price, phone age, budget and estimated city prices.">
 
 <link rel="canonical" href="https://agupta732-cyber.github.io/ratemydeal/">
 
@@ -262,6 +262,23 @@ button{
   line-height:1.6;
 }
 
+.target-box{
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:16px;
+}
+
+.target-tip{
+  margin-top:12px;
+  padding:12px;
+  background:#eff6ff;
+  color:#1e40af;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.5;
+}
+
 .small{
   font-size:13px;
   color:#64748b;
@@ -327,7 +344,7 @@ footer{
 
 <p>
 Search hundreds of popular phones, compare used prices,
-compare two phones, check phone age, budgets and estimated city prices across India.
+compare two phones, check target price, phone age, budgets and estimated city prices across India.
 </p>
 
 </header>
@@ -346,7 +363,7 @@ compare two phones, check phone age, budgets and estimated city prices across In
 id="search"
 type="search"
 placeholder="Search iPhone, Samsung, OnePlus, Pixel..."
-oninput="renderPhones()">
+oninput="renderPhones">
 
 <select id="sort" onchange="renderPhones()">
 
@@ -393,19 +410,12 @@ oninput="renderPhones()">
 <h2>🔥 Popular Phone Searches</h2>
 
 <button class="popular-btn" onclick="quickSearch('iPhone 13')">iPhone 13</button>
-
 <button class="popular-btn" onclick="quickSearch('iPhone 14')">iPhone 14</button>
-
 <button class="popular-btn" onclick="quickSearch('Samsung Galaxy S23')">Galaxy S23</button>
-
 <button class="popular-btn" onclick="quickSearch('OnePlus 12')">OnePlus 12</button>
-
 <button class="popular-btn" onclick="quickSearch('Pixel 8')">Pixel 8</button>
-
 <button class="popular-btn" onclick="quickSearch('Nothing Phone 2')">Nothing Phone 2</button>
-
 <button class="popular-btn" onclick="quickSearch('Redmi Note 13 Pro')">Redmi Note 13 Pro</button>
-
 <button class="popular-btn" onclick="quickSearch('POCO X6 Pro')">POCO X6 Pro</button>
 
 </section>
@@ -444,7 +454,6 @@ Choose two phones and compare their estimated used prices and value.
 
 </div>
 
-
 <div class="compare-box">
 
 <h3>📱 Phone 2</h3>
@@ -477,6 +486,67 @@ style="background:#2563eb;color:white;width:100%;margin-top:15px">
 </button>
 
 <div id="compareResult"></div>
+
+</section>
+
+
+<!-- TARGET PRICE -->
+
+<section class="card">
+
+<h2>🎯 Used Phone Target Price Checker</h2>
+
+<p class="small">
+Enter the price you want to pay. RateMyDeal will tell you whether your target is excellent, good, fair or too high.
+</p>
+
+<div class="target-box">
+
+<label><b>Select Phone</b></label>
+
+<select id="targetPhone"></select>
+
+<br><br>
+
+<label><b>Storage</b></label>
+
+<select id="targetStorage">
+
+<option value="128">128 GB</option>
+<option value="256" selected>256 GB</option>
+<option value="512">512 GB</option>
+<option value="1024">1 TB</option>
+
+</select>
+
+<br><br>
+
+<label><b>Your Target Price (₹)</b></label>
+
+<input
+id="targetPrice"
+type="number"
+min="1"
+placeholder="Example: 25000">
+
+<br><br>
+
+<button
+onclick="checkTargetPrice()"
+style="background:#2563eb;color:white;width:100%">
+
+🎯 Check My Target Price
+
+</button>
+
+<div class="target-tip">
+💡 Tip: A lower target price can give you room to negotiate with the seller.
+Always check battery health, IMEI, display, cameras, charging and warranty before buying.
+</div>
+
+<div id="targetResult"></div>
+
+</div>
 
 </section>
 
@@ -538,45 +608,16 @@ Actual prices can vary by seller, condition, battery health and local demand.
 
 <div class="city-grid">
 
-<button class="city-btn active" onclick="setCity('Bangalore',this)">
-📍 Bangalore
-</button>
-
-<button class="city-btn" onclick="setCity('Delhi',this)">
-📍 Delhi
-</button>
-
-<button class="city-btn" onclick="setCity('Mumbai',this)">
-📍 Mumbai
-</button>
-
-<button class="city-btn" onclick="setCity('Hyderabad',this)">
-📍 Hyderabad
-</button>
-
-<button class="city-btn" onclick="setCity('Chennai',this)">
-📍 Chennai
-</button>
-
-<button class="city-btn" onclick="setCity('Pune',this)">
-📍 Pune
-</button>
-
-<button class="city-btn" onclick="setCity('Kolkata',this)">
-📍 Kolkata
-</button>
-
-<button class="city-btn" onclick="setCity('Ahmedabad',this)">
-📍 Ahmedabad
-</button>
-
-<button class="city-btn" onclick="setCity('Jaipur',this)">
-📍 Jaipur
-</button>
-
-<button class="city-btn" onclick="setCity('Lucknow',this)">
-📍 Lucknow
-</button>
+<button class="city-btn active" onclick="setCity('Bangalore',this)">📍 Bangalore</button>
+<button class="city-btn" onclick="setCity('Delhi',this)">📍 Delhi</button>
+<button class="city-btn" onclick="setCity('Mumbai',this)">📍 Mumbai</button>
+<button class="city-btn" onclick="setCity('Hyderabad',this)">📍 Hyderabad</button>
+<button class="city-btn" onclick="setCity('Chennai',this)">📍 Chennai</button>
+<button class="city-btn" onclick="setCity('Pune',this)">📍 Pune</button>
+<button class="city-btn" onclick="setCity('Kolkata',this)">📍 Kolkata</button>
+<button class="city-btn" onclick="setCity('Ahmedabad',this)">📍 Ahmedabad</button>
+<button class="city-btn" onclick="setCity('Jaipur',this)">📍 Jaipur</button>
+<button class="city-btn" onclick="setCity('Lucknow',this)">📍 Lucknow</button>
 
 </div>
 
@@ -970,7 +1011,6 @@ let currentBrand="All";
 let selectedStorage=128;
 let selectedCity="Bangalore";
 
-
 const storageMultiplier={
 128:0.92,
 256:1,
@@ -982,7 +1022,6 @@ const storageMultiplier={
 /* CITY PRICE ADJUSTMENTS */
 
 const cityMultiplier={
-
 Bangalore:1.02,
 Delhi:1.00,
 Mumbai:1.03,
@@ -993,7 +1032,6 @@ Kolkata:0.96,
 Ahmedabad:0.97,
 Jaipur:0.95,
 Lucknow:0.94
-
 };
 
 
@@ -1003,16 +1041,12 @@ return "₹"+Math.round(n).toLocaleString("en-IN");
 
 
 function usedPrice(phone,storage=128){
-
 return phone.price*0.62*storageMultiplier[storage];
-
 }
 
 
 function cityPrice(phone,storage=128){
-
 return usedPrice(phone,storage)*cityMultiplier[selectedCity];
-
 }
 
 
@@ -1023,13 +1057,9 @@ phone.name+" "+storage+"GB used phone India"
 );
 
 return {
-
 google:"https://www.google.com/search?q="+query,
-
 amazon:"https://www.amazon.in/s?k="+query,
-
 flipkart:"https://www.flipkart.com/search?q="+query
-
 };
 
 }
@@ -1081,7 +1111,6 @@ behavior:"smooth"
 function renderPhones(){
 
 const search=document.getElementById("search").value.toLowerCase().trim();
-
 const sort=document.getElementById("sort").value;
 
 let list=phones.filter(p=>{
@@ -1098,7 +1127,6 @@ return matchSearch && matchBrand;
 
 });
 
-
 if(sort==="low"){
 list.sort((a,b)=>usedPrice(a)-usedPrice(b));
 }
@@ -1111,13 +1139,10 @@ if(sort==="az"){
 list.sort((a,b)=>a.name.localeCompare(b.name));
 }
 
-
 document.getElementById("phoneCount").textContent=
 list.length+" phones found";
 
-
 const grid=document.getElementById("phoneGrid");
-
 
 if(!list.length){
 
@@ -1128,13 +1153,10 @@ return;
 
 }
 
-
 grid.innerHTML=list.map(p=>{
 
 const price=usedPrice(p,selectedStorage);
-
 const links=searchUrl(p,selectedStorage);
-
 
 return `
 
@@ -1146,35 +1168,25 @@ return `
 ${p.brand} • Estimated used market
 </div>
 
-
 <div class="storage">
 
-<button
-class="${selectedStorage===128?'selected':''}"
-onclick="changeStorage(128)">
+<button class="${selectedStorage===128?'selected':''}" onclick="changeStorage(128)">
 128 GB
 </button>
 
-<button
-class="${selectedStorage===256?'selected':''}"
-onclick="changeStorage(256)">
+<button class="${selectedStorage===256?'selected':''}" onclick="changeStorage(256)">
 256 GB
 </button>
 
-<button
-class="${selectedStorage===512?'selected':''}"
-onclick="changeStorage(512)">
+<button class="${selectedStorage===512?'selected':''}" onclick="changeStorage(512)">
 512 GB
 </button>
 
-<button
-class="${selectedStorage===1024?'selected':''}"
-onclick="changeStorage(1024)">
+<button class="${selectedStorage===1024?'selected':''}" onclick="changeStorage(1024)">
 1 TB
 </button>
 
 </div>
-
 
 <div class="price">
 ${money(price)}
@@ -1192,23 +1204,13 @@ Fair: ${money(price*.82)}
 
 </div>
 
-
 <div class="links">
 
-<a href="${links.google}" target="_blank" rel="noopener">
-Google
-</a>
-
-<a href="${links.amazon}" target="_blank" rel="noopener">
-Amazon
-</a>
-
-<a href="${links.flipkart}" target="_blank" rel="noopener">
-Flipkart
-</a>
+<a href="${links.google}" target="_blank" rel="noopener">Google</a>
+<a href="${links.amazon}" target="_blank" rel="noopener">Amazon</a>
+<a href="${links.flipkart}" target="_blank" rel="noopener">Flipkart</a>
 
 </div>
-
 
 <button
 onclick="openDeal('${p.name}')"
@@ -1230,7 +1232,6 @@ style="margin-top:10px;background:#2563eb;color:white;width:100%">
 function changeStorage(storage){
 
 selectedStorage=storage;
-
 renderPhones();
 
 }
@@ -1240,24 +1241,16 @@ renderPhones();
 
 function comparePhones(){
 
-const index1=
-Number(document.getElementById("comparePhone1").value);
+const index1=Number(document.getElementById("comparePhone1").value);
+const index2=Number(document.getElementById("comparePhone2").value);
 
-const index2=
-Number(document.getElementById("comparePhone2").value);
-
-const storage1=
-Number(document.getElementById("compareStorage1").value);
-
-const storage2=
-Number(document.getElementById("compareStorage2").value);
+const storage1=Number(document.getElementById("compareStorage1").value);
+const storage2=Number(document.getElementById("compareStorage2").value);
 
 const p1=phones[index1];
-
 const p2=phones[index2];
 
 const price1=usedPrice(p1,storage1);
-
 const price2=usedPrice(p2,storage2);
 
 const difference=Math.abs(price1-price2);
@@ -1272,7 +1265,6 @@ winner=
 money(difference)+".";
 
 }
-
 else if(price2<price1){
 
 winner=
@@ -1281,7 +1273,6 @@ winner=
 money(difference)+".";
 
 }
-
 else{
 
 winner=
@@ -1289,11 +1280,8 @@ winner=
 
 }
 
-
 const links1=searchUrl(p1,storage1);
-
 const links2=searchUrl(p2,storage2);
-
 
 document.getElementById("compareResult").innerHTML=`
 
@@ -1305,9 +1293,7 @@ document.getElementById("compareResult").innerHTML=`
 
 <div class="meta">${p1.brand}</div>
 
-<div class="compare-price">
-${money(price1)}
-</div>
+<div class="compare-price">${money(price1)}</div>
 
 <div class="small">
 Estimated good-condition used price<br>
@@ -1316,22 +1302,13 @@ Storage: ${storage1===1024?"1 TB":storage1+" GB"}
 
 <div class="links">
 
-<a href="${links1.google}" target="_blank" rel="noopener">
-Google
-</a>
-
-<a href="${links1.amazon}" target="_blank" rel="noopener">
-Amazon
-</a>
-
-<a href="${links1.flipkart}" target="_blank" rel="noopener">
-Flipkart
-</a>
+<a href="${links1.google}" target="_blank" rel="noopener">Google</a>
+<a href="${links1.amazon}" target="_blank" rel="noopener">Amazon</a>
+<a href="${links1.flipkart}" target="_blank" rel="noopener">Flipkart</a>
 
 </div>
 
 </div>
-
 
 <div class="compare-box">
 
@@ -1339,9 +1316,7 @@ Flipkart
 
 <div class="meta">${p2.brand}</div>
 
-<div class="compare-price">
-${money(price2)}
-</div>
+<div class="compare-price">${money(price2)}</div>
 
 <div class="small">
 Estimated good-condition used price<br>
@@ -1350,24 +1325,15 @@ Storage: ${storage2===1024?"1 TB":storage2+" GB"}
 
 <div class="links">
 
-<a href="${links2.google}" target="_blank" rel="noopener">
-Google
-</a>
-
-<a href="${links2.amazon}" target="_blank" rel="noopener">
-Amazon
-</a>
-
-<a href="${links2.flipkart}" target="_blank" rel="noopener">
-Flipkart
-</a>
+<a href="${links2.google}" target="_blank" rel="noopener">Google</a>
+<a href="${links2.amazon}" target="_blank" rel="noopener">Amazon</a>
+<a href="${links2.flipkart}" target="_blank" rel="noopener">Flipkart</a>
 
 </div>
 
 </div>
 
 </div>
-
 
 <div class="compare-winner">
 
@@ -1390,6 +1356,121 @@ physical condition, warranty, accessories and software support before buying.
 }
 
 
+/* TARGET PRICE CHECKER */
+
+function checkTargetPrice(){
+
+const index=Number(document.getElementById("targetPhone").value);
+const storage=Number(document.getElementById("targetStorage").value);
+const target=Number(document.getElementById("targetPrice").value);
+
+const result=document.getElementById("targetResult");
+
+if(!target || target<=0){
+
+result.innerHTML=`
+
+<div class="deal-result red">
+
+⚠️ Please enter a valid target price.
+
+</div>
+
+`;
+
+return;
+
+}
+
+const p=phones[index];
+
+const estimated=usedPrice(p,storage);
+
+const percentage=(target/estimated)*100;
+
+let title="";
+let cls="";
+let message="";
+
+if(percentage<=80){
+
+title="🔥 EXCELLENT TARGET";
+cls="green";
+message="Excellent target price. If the phone is in good condition, this could be a very good deal.";
+
+}
+else if(percentage<=95){
+
+title="🟢 GOOD TARGET";
+cls="green";
+message="Good target price. You are targeting a price below our estimated used price.";
+
+}
+else if(percentage<=110){
+
+title="🟡 FAIR TARGET";
+cls="yellow";
+message="Fair target price. This is around the estimated used-market price.";
+
+}
+else if(percentage<=125){
+
+title="🟠 HIGH TARGET";
+cls="orange";
+message="Your target is a little high. Try negotiating for a lower price.";
+
+}
+else{
+
+title="🔴 TOO HIGH";
+cls="red";
+message="Your target price looks expensive compared with our estimate.";
+
+}
+
+const difference=target-estimated;
+
+result.innerHTML=`
+
+<div class="deal-result ${cls}">
+
+${title}
+
+<br><br>
+
+📱 ${p.name}
+
+<br>
+
+Storage:
+${storage===1024?"1 TB":storage+" GB"}
+
+<br><br>
+
+Estimated used price:
+${money(estimated)}
+
+<br>
+
+Your target:
+${money(target)}
+
+<br>
+
+Difference:
+${difference>=0?"+":"-"}${money(Math.abs(difference))}
+
+<br><br>
+
+${message}
+
+</div>
+
+`;
+
+}
+
+
 /* DEAL */
 
 function openDeal(name){
@@ -1401,7 +1482,6 @@ for(let i=0;i<select.options.length;i++){
 if(select.options[i].text===name){
 
 select.selectedIndex=i;
-
 break;
 
 }
@@ -1409,7 +1489,6 @@ break;
 }
 
 document.getElementById("dealStorage").value=selectedStorage;
-
 document.getElementById("dealResult").innerHTML="";
 
 window.scrollTo({
@@ -1423,15 +1502,11 @@ behavior:"smooth"
 function checkDeal(){
 
 const index=Number(document.getElementById("dealPhone").value);
-
 const storage=Number(document.getElementById("dealStorage").value);
-
 const asking=Number(document.getElementById("askingPrice").value);
-
 const condition=document.getElementById("condition").value;
 
 const p=phones[index];
-
 
 if(!asking || asking<=0){
 
@@ -1445,17 +1520,13 @@ return;
 
 }
 
-
 let fair=usedPrice(p,storage);
 
 if(condition==="excellent") fair*=1.12;
-
 if(condition==="fair") fair*=0.82;
-
 
 let result="";
 let cls="";
-
 
 if(asking<=fair*.80){
 
@@ -1463,28 +1534,24 @@ result="🔥 GREAT DEAL";
 cls="green";
 
 }
-
 else if(asking<=fair*.95){
 
 result="🟢 GOOD DEAL";
 cls="green";
 
 }
-
 else if(asking<=fair*1.10){
 
 result="🟡 FAIR PRICE";
 cls="yellow";
 
 }
-
 else if(asking<=fair*1.25){
 
 result="🟠 EXPENSIVE";
 cls="orange";
 
 }
-
 else{
 
 result="🔴 TOO EXPENSIVE";
@@ -1492,11 +1559,9 @@ cls="red";
 
 }
 
-
 const difference=asking-fair;
 
 let message="";
-
 
 if(difference>0){
 
@@ -1506,7 +1571,6 @@ money(Math.abs(difference))+
 " above our estimated fair price.";
 
 }
-
 else{
 
 message=
@@ -1515,7 +1579,6 @@ money(Math.abs(difference))+
 " below our estimated fair price.";
 
 }
-
 
 document.getElementById("dealResult").innerHTML=
 
@@ -1550,68 +1613,44 @@ ${message}
 
 function calculatePhoneAge(){
 
-const index=
-Number(document.getElementById("agePhone").value);
-
-const purchaseYear=
-Number(document.getElementById("purchaseYear").value);
-
-const currentYear=
-new Date().getFullYear();
-
-const age=
-Math.max(0,currentYear-purchaseYear);
-
+const index=Number(document.getElementById("agePhone").value);
+const purchaseYear=Number(document.getElementById("purchaseYear").value);
+const currentYear=new Date().getFullYear();
+const age=Math.max(0,currentYear-purchaseYear);
 
 let cls="";
 let text="";
 
-
 if(age<=1){
 
 cls="green";
-
-text=
-"🟢 Very recent phone. It should generally have plenty of useful life left.";
+text="🟢 Very recent phone. It should generally have plenty of useful life left.";
 
 }
-
 else if(age<=2){
 
 cls="green";
-
-text=
-"🟢 Relatively new phone. It can be a good used-phone choice.";
+text="🟢 Relatively new phone. It can be a good used-phone choice.";
 
 }
-
 else if(age<=4){
 
 cls="yellow";
-
-text=
-"🟡 Good age for a used phone. Check battery health and physical condition.";
+text="🟡 Good age for a used phone. Check battery health and physical condition.";
 
 }
-
 else if(age<=6){
 
 cls="orange";
-
-text=
-"🟠 Older phone. Check battery, charging port, display and software support carefully.";
+text="🟠 Older phone. Check battery, charging port, display and software support carefully.";
 
 }
-
 else{
 
 cls="red";
-
-text=
-"🔴 Old phone. Carefully check battery, software support, parts availability and overall condition.";
+text="🔴 Old phone. Carefully check battery, software support, parts availability and overall condition.";
 
 }
-
 
 document.getElementById("ageResult").innerHTML=
 
@@ -1648,14 +1687,10 @@ price:usedPrice(p,128)
 }))
 .filter(x=>x.price<=budget);
 
-
 list.sort((a,b)=>b.phone.price-a.phone.price);
-
 list=list.slice(0,10);
 
-
 const box=document.getElementById("budgetResults");
-
 
 if(!list.length){
 
@@ -1673,7 +1708,6 @@ return;
 
 }
 
-
 box.innerHTML=
 
 `
@@ -1685,11 +1719,8 @@ box.innerHTML=
 ${list.map(x=>{
 
 const p=x.phone;
-
 const price=x.price;
-
 const links=searchUrl(p,128);
-
 
 return `
 
@@ -1711,23 +1742,9 @@ Approximate good-condition used price
 
 <div class="links">
 
-<a href="${links.google}"
-target="_blank"
-rel="noopener">
-Google
-</a>
-
-<a href="${links.amazon}"
-target="_blank"
-rel="noopener">
-Amazon
-</a>
-
-<a href="${links.flipkart}"
-target="_blank"
-rel="noopener">
-Flipkart
-</a>
+<a href="${links.google}" target="_blank" rel="noopener">Google</a>
+<a href="${links.amazon}" target="_blank" rel="noopener">Amazon</a>
+<a href="${links.flipkart}" target="_blank" rel="noopener">Flipkart</a>
 
 </div>
 
@@ -1765,14 +1782,11 @@ function setCity(city,button){
 
 selectedCity=city;
 
-
 document.querySelectorAll(".city-btn").forEach(b=>{
 b.classList.remove("active");
 });
 
-
 button.classList.add("active");
-
 
 showCityResults();
 
@@ -1796,14 +1810,11 @@ const popularNames=[
 
 ];
 
-
 const list=popularNames
 .map(name=>phones.find(p=>p.name===name))
 .filter(Boolean);
 
-
 const box=document.getElementById("cityResults");
-
 
 box.innerHTML=
 
@@ -1816,7 +1827,6 @@ box.innerHTML=
 ${list.map(p=>{
 
 const price=cityPrice(p,128);
-
 const links=searchUrl(p,128);
 
 return `
@@ -1839,29 +1849,9 @@ Estimated good-condition price in ${selectedCity}
 
 <div class="links">
 
-<a href="${links.google}"
-target="_blank"
-rel="noopener">
-
-Search
-
-</a>
-
-<a href="${links.amazon}"
-target="_blank"
-rel="noopener">
-
-Amazon
-
-</a>
-
-<a href="${links.flipkart}"
-target="_blank"
-rel="noopener">
-
-Flipkart
-
-</a>
+<a href="${links.google}" target="_blank" rel="noopener">Search</a>
+<a href="${links.amazon}" target="_blank" rel="noopener">Amazon</a>
+<a href="${links.flipkart}" target="_blank" rel="noopener">Flipkart</a>
 
 </div>
 
@@ -1889,72 +1879,52 @@ Compare several sellers before buying.
 
 function populateSelects(){
 
-const deal=
-document.getElementById("dealPhone");
-
-const age=
-document.getElementById("agePhone");
-
-const compare1=
-document.getElementById("comparePhone1");
-
-const compare2=
-document.getElementById("comparePhone2");
-
+const deal=document.getElementById("dealPhone");
+const age=document.getElementById("agePhone");
+const compare1=document.getElementById("comparePhone1");
+const compare2=document.getElementById("comparePhone2");
+const target=document.getElementById("targetPhone");
 
 deal.innerHTML="";
 age.innerHTML="";
 compare1.innerHTML="";
 compare2.innerHTML="";
-
+target.innerHTML="";
 
 phones.forEach((p,i)=>{
 
-const option1=
-document.createElement("option");
-
+const option1=document.createElement("option");
 option1.value=i;
 option1.textContent=p.name;
-
 deal.appendChild(option1);
 
-
-const option2=
-document.createElement("option");
-
+const option2=document.createElement("option");
 option2.value=i;
 option2.textContent=p.name;
-
 age.appendChild(option2);
 
-
-const option3=
-document.createElement("option");
-
+const option3=document.createElement("option");
 option3.value=i;
 option3.textContent=p.name;
-
 compare1.appendChild(option3);
 
-
-const option4=
-document.createElement("option");
-
+const option4=document.createElement("option");
 option4.value=i;
 option4.textContent=p.name;
-
 compare2.appendChild(option4);
+
+const option5=document.createElement("option");
+option5.value=i;
+option5.textContent=p.name;
+target.appendChild(option5);
 
 });
 
 
 /* Default comparison phones */
 
-const default1=
-phones.findIndex(p=>p.name==="iPhone 13");
-
-const default2=
-phones.findIndex(p=>p.name==="Samsung Galaxy S23");
+const default1=phones.findIndex(p=>p.name==="iPhone 13");
+const default2=phones.findIndex(p=>p.name==="Samsung Galaxy S23");
 
 if(default1>=0){
 compare1.value=default1;
@@ -1965,18 +1935,23 @@ compare2.value=default2;
 }
 
 
-const yearSelect=
-document.getElementById("purchaseYear");
+/* Default target phone */
+
+const defaultTarget=phones.findIndex(p=>p.name==="iPhone 13");
+
+if(defaultTarget>=0){
+target.value=defaultTarget;
+}
 
 
-const currentYear=
-new Date().getFullYear();
+/* PURCHASE YEARS */
 
+const yearSelect=document.getElementById("purchaseYear");
+const currentYear=new Date().getFullYear();
 
 for(let y=currentYear;y>=2006;y--){
 
-const option=
-document.createElement("option");
+const option=document.createElement("option");
 
 option.value=y;
 option.textContent=y;
@@ -1991,9 +1966,7 @@ yearSelect.appendChild(option);
 /* START */
 
 populateSelects();
-
 renderPhones();
-
 showCityResults();
 
 </script>
