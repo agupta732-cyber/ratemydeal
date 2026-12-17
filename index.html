@@ -34,9 +34,7 @@ margin:0 0 8px;
 font-size:30px;
 }
 
-header p{
-margin:0;
-}
+header p{margin:0}
 
 .container{
 max-width:1100px;
@@ -340,8 +338,12 @@ background:#2563eb;
 border-radius:5px;
 }
 
-.storage-best{
-background:#dcfce7;
+/* BATTERY */
+
+.battery-box{
+margin-top:14px;
+padding:15px;
+border-radius:10px;
 }
 
 .specs{
@@ -431,9 +433,7 @@ Save phones you are interested in. Your favorites are saved on this device.
 ⭐ Show My Favorites
 </button>
 
-<button onclick="clearFavorites()">
-Clear Favorites
-</button>
+<button onclick="clearFavorites()">Clear Favorites</button>
 
 <div id="favoritesResult"></div>
 </div>
@@ -445,13 +445,11 @@ Clear Favorites
 Quickly find phones you recently checked.
 </p>
 
-<button class="recent-btn" onclick="showRecentlyViewed">
+<button class="recent-btn" onclick="showRecentlyViewed()">
 🕘 Show Recently Viewed
 </button>
 
-<button onclick="clearRecentlyViewed()">
-Clear History
-</button>
+<button onclick="clearRecentlyViewed()">Clear History</button>
 
 <div id="recentResult"></div>
 </div>
@@ -498,7 +496,7 @@ price looks attractive for that location.
 <div id="cityDealResult"></div>
 </div>
 
-<!-- NEW STORAGE COMPARISON -->
+<!-- STORAGE -->
 
 <div class="card">
 <h2>📊 Storage Price Comparison</h2>
@@ -514,6 +512,46 @@ Compare 128GB, 256GB, 512GB and 1TB prices for popular phones.
 onchange="showStorageComparison()"></select>
 
 <div id="storageCompareResult"></div>
+</div>
+
+<!-- BATTERY HEALTH -->
+
+<div class="card">
+<h2>🔋 Battery Health Price Adjuster</h2>
+
+<p class="seo-text">
+See how battery health can affect the estimated used-phone price.
+Choose a phone, storage size and battery health to get an adjusted estimate.
+</p>
+
+<label>Choose Phone</label>
+
+<select id="batteryPhone"></select>
+
+<label>Storage</label>
+
+<select id="batteryStorage">
+<option value="128">128 GB</option>
+<option value="256">256 GB</option>
+<option value="512">512 GB</option>
+<option value="1024">1 TB</option>
+</select>
+
+<label>Battery Health</label>
+
+<select id="batteryHealth">
+<option value="1">95–100%</option>
+<option value=".96">90–94%</option>
+<option value=".91">85–89%</option>
+<option value=".84">80–84%</option>
+<option value=".75">Below 80%</option>
+</select>
+
+<button onclick="showBatteryAdjustedPrice()">
+🔋 Calculate Adjusted Price
+</button>
+
+<div id="batteryResult"></div>
 </div>
 
 <div class="card">
@@ -2416,6 +2454,108 @@ seller and location.
 `;
 }
 
+/* BATTERY HEALTH PRICE ADJUSTER */
+
+function showBatteryAdjustedPrice(){
+
+const name=document.getElementById(
+"batteryPhone"
+).value;
+
+const storage=Number(
+document.getElementById(
+"batteryStorage"
+).value
+);
+
+const multiplier=Number(
+document.getElementById(
+"batteryHealth"
+).value
+);
+
+const phone=phones.find(
+p=>p.name===name
+);
+
+const box=document.getElementById(
+"batteryResult"
+);
+
+if(!phone){
+box.innerHTML="";
+return;
+}
+
+const base=usedPrice(phone,storage);
+
+const adjusted=base*multiplier;
+
+const difference=base-adjusted;
+
+let title="";
+let cls="";
+
+if(multiplier>=1){
+
+title="🟢 EXCELLENT BATTERY";
+cls="deal-good";
+
+}else if(multiplier>=.91){
+
+title="🟡 GOOD BATTERY";
+cls="deal-fair";
+
+}else{
+
+title="🔴 LOWER BATTERY VALUE";
+cls="deal-bad";
+
+}
+
+const storageText=
+storage===1024
+?"1 TB"
+:storage+" GB";
+
+box.innerHTML=`
+
+<div class="battery-box ${cls}">
+
+<h3>${title}</h3>
+
+<p>
+📱 <b>${phone.name}</b>
+•
+${storageText}
+</p>
+
+<p>
+Base estimated price:
+<b>${money(base)}</b>
+</p>
+
+<p>
+Battery-adjusted price:
+<b>${money(adjusted)}</b>
+</p>
+
+<p>
+Estimated battery adjustment:
+<b>${difference>0?"-"+money(difference):"₹0"}</b>
+</p>
+
+<p class="small">
+Battery health is only one pricing factor.
+Actual used prices vary by overall condition,
+battery cycle count, repairs, accessories,
+seller and location.
+</p>
+
+</div>
+`;
+}
+
 /* SELECTS */
 
 function populateSelects(){
@@ -2426,8 +2566,13 @@ const c1=document.getElementById("comparePhone1");
 const c2=document.getElementById("comparePhone2");
 const history=document.getElementById("historyPhone");
 const cityPhone=document.getElementById("cityDealPhone");
+
 const storageComparePhone=document.getElementById(
 "storageComparePhone"
+);
+
+const batteryPhone=document.getElementById(
+"batteryPhone"
 );
 
 phones.forEach(p=>{
@@ -2438,7 +2583,12 @@ c1.add(new Option(p.name,p.name));
 c2.add(new Option(p.name,p.name));
 history.add(new Option(p.name,p.name));
 cityPhone.add(new Option(p.name,p.name));
+
 storageComparePhone.add(
+new Option(p.name,p.name)
+);
+
+batteryPhone.add(
 new Option(p.name,p.name)
 );
 
@@ -2452,7 +2602,10 @@ age.value="iPhone 13";
 
 history.value="iPhone 13";
 cityPhone.value="iPhone 13";
+
 storageComparePhone.value="iPhone 13";
+
+batteryPhone.value="iPhone 13";
 
 const yearSelect=document.getElementById(
 "purchaseYear"
@@ -2477,6 +2630,7 @@ showRecentlyViewed();
 showPriceHistory();
 showCityDeal();
 showStorageComparison();
+showBatteryAdjustedPrice();
 }
 
 function showTopScores(){
