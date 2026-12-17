@@ -6,7 +6,7 @@
 
 <title>RateMyDeal - Used Phone Price & Deal Checker India</title>
 
-<meta name="description" content="Search hundreds of phones in India, compare used phone prices, compare two phones, check phone age, budget and estimated city prices.">
+<meta name="description" content="Search hundreds of phones in India, compare used phone prices, find the best used phone deals, compare phones, check phone age, budget and estimated city prices.">
 
 <link rel="canonical" href="https://agupta732-cyber.github.io/ratemydeal/">
 
@@ -164,6 +164,22 @@ button:hover{opacity:.9}
 .deal-fair{background:#fef9c3;color:#854d0e}
 .deal-bad{background:#fee2e2;color:#991b1b}
 
+.best-deal{
+  border:2px solid #f59e0b;
+  background:#fffbeb;
+}
+
+.best-badge{
+  display:inline-block;
+  background:#f59e0b;
+  color:#fff;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
 .small{
   font-size:13px;
   color:#64748b;
@@ -235,6 +251,15 @@ footer{
   <button class="quick" onclick="quickSearch('Phone 2')">Nothing Phone 2</button>
   <button class="quick" onclick="quickSearch('Note 13 Pro')">Redmi Note 13 Pro</button>
   <button class="quick" onclick="quickSearch('X6 Pro')">POCO X6 Pro</button>
+</div>
+
+<!-- NEW BEST DEALS SECTION -->
+<div class="card">
+  <h2>🔥 Best Deals Today</h2>
+  <p class="small">
+    Phones with the strongest estimated used-phone value on RateMyDeal.
+  </p>
+  <div id="bestDeals" class="grid"></div>
 </div>
 
 <div class="card">
@@ -673,19 +698,23 @@ function cityPrice(phone,storage=128){
 
 function searchUrl(site,phone){
   const q=encodeURIComponent(phone.name+" used phone India");
-  if(site==="google") return "https://www.google.com/search?q="+q;
-  if(site==="amazon") return "https://www.amazon.in/s?k="+q;
+
+  if(site==="google")
+    return "https://www.google.com/search?q="+q;
+
+  if(site==="amazon")
+    return "https://www.amazon.in/s?k="+q;
+
   return "https://www.flipkart.com/search?q="+q;
 }
 
-/* ⭐ VALUE SCORE */
+/* VALUE SCORE */
 function valueScore(phone){
 
   const used=usedPrice(phone,128);
 
   let score=58;
 
-  /* lower used cost gives better affordability */
   if(used<=10000) score+=18;
   else if(used<=15000) score+=15;
   else if(used<=20000) score+=12;
@@ -693,7 +722,6 @@ function valueScore(phone){
   else if(used<=40000) score+=6;
   else score+=3;
 
-  /* brand/value adjustment */
   const brandBonus={
     Apple:10,
     Google:9,
@@ -717,7 +745,6 @@ function valueScore(phone){
 
   score+=brandBonus[phone.brand]||5;
 
-  /* very expensive phones get a small value penalty */
   if(used>50000) score-=8;
   else if(used>40000) score-=5;
 
@@ -735,6 +762,72 @@ function scoreText(score){
   if(score>=75) return "Very Good Value";
   if(score>=65) return "Good Value";
   return "Average Value";
+}
+
+/* NEW BEST DEALS */
+function dealScore(phone){
+
+  const price=usedPrice(phone,128);
+  const score=valueScore(phone);
+
+  let deal=score;
+
+  if(price<=15000) deal+=8;
+  else if(price<=20000) deal+=6;
+  else if(price<=30000) deal+=4;
+  else if(price<=40000) deal+=2;
+
+  return Math.min(100,deal);
+}
+
+function showBestDeals(){
+
+  const best=[...phones]
+    .sort((a,b)=>dealScore(b)-dealScore(a))
+    .slice(0,8);
+
+  document.getElementById("bestDeals").innerHTML=best.map((p,index)=>{
+
+    const price=usedPrice(p,128);
+    const score=valueScore(p);
+
+    return `
+      <div class="phone-card best-deal">
+
+        <span class="best-badge">
+          #${index+1} BEST VALUE
+        </span>
+
+        <div class="phone-brand">${p.brand}</div>
+
+        <h3>${p.name}</h3>
+
+        <div class="price">
+          ${money(price)}
+        </div>
+
+        <div class="score ${scoreClass(score)}">
+          ⭐ Value Score: ${score}/100
+        </div>
+
+        <div class="small">
+          Estimated 128 GB used price
+        </div>
+
+        <div class="links">
+          <a href="${searchUrl("google",p)}" target="_blank">Google</a>
+          <a href="${searchUrl("amazon",p)}" target="_blank">Amazon</a>
+          <a href="${searchUrl("flipkart",p)}" target="_blank">Flipkart</a>
+        </div>
+
+        <button onclick="openDeal('${p.name.replace(/'/g,"\\'")}')">
+          Check Deal
+        </button>
+
+      </div>
+    `;
+
+  }).join("");
 }
 
 function setBrand(brand,button){
@@ -1114,15 +1207,10 @@ function populateSelects(){
 
   phones.forEach(p=>{
 
-    const option1=new Option(p.name,p.name);
-    const option2=new Option(p.name,p.name);
-    const option3=new Option(p.name,p.name);
-    const option4=new Option(p.name,p.name);
-
-    deal.add(option1);
-    age.add(option2);
-    c1.add(option3);
-    c2.add(option4);
+    deal.add(new Option(p.name,p.name));
+    age.add(new Option(p.name,p.name));
+    c1.add(new Option(p.name,p.name));
+    c2.add(new Option(p.name,p.name));
 
   });
 
@@ -1137,16 +1225,13 @@ function populateSelects(){
   const currentYear=new Date().getFullYear();
 
   for(let y=currentYear;y>=2006;y--){
-
-    yearSelect.add(
-      new Option(y,y)
-    );
-
+    yearSelect.add(new Option(y,y));
   }
 
   yearSelect.value=currentYear-2;
 
   showTopScores();
+  showBestDeals();
 }
 
 function showTopScores(){
