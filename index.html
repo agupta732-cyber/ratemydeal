@@ -346,6 +346,26 @@ padding:15px;
 border-radius:10px;
 }
 
+/* MARKETPLACE */
+
+.marketplace-links{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+margin-top:12px;
+}
+
+.marketplace-links a{
+display:inline-block;
+padding:10px 12px;
+border-radius:8px;
+text-decoration:none;
+font-size:14px;
+font-weight:600;
+background:#f1f5f9;
+color:#1d4ed8;
+}
+
 .specs{
 margin-top:10px;
 padding:14px;
@@ -552,6 +572,35 @@ Choose a phone, storage size and battery health to get an adjusted estimate.
 </button>
 
 <div id="batteryResult"></div>
+</div>
+
+<!-- MARKETPLACE SEARCH -->
+
+<div class="card">
+<h2>🛒 Search Real Used Phone Listings</h2>
+
+<p class="seo-text">
+Search the selected phone and storage size across popular shopping
+and used-phone marketplaces. RateMyDeal does not sell the phones;
+these links open external search results.
+</p>
+
+<label>Choose Phone</label>
+
+<select id="marketplacePhone"
+onchange="showMarketplaceLinks()"></select>
+
+<label>Storage</label>
+
+<select id="marketplaceStorage"
+onchange="showMarketplaceLinks()">
+<option value="128">128 GB</option>
+<option value="256">256 GB</option>
+<option value="512">512 GB</option>
+<option value="1024">1 TB</option>
+</select>
+
+<div id="marketplaceResult"></div>
 </div>
 
 <div class="card">
@@ -1330,6 +1379,150 @@ if(site==="amazon")
 return"https://www.amazon.in/s?k="+q;
 
 return"https://www.flipkart.com/search?q="+q;
+}
+
+/* MARKETPLACE LINKS */
+
+function marketplaceUrl(site,phone,storage){
+
+const storageText=
+storage===1024
+?"1 TB"
+:storage+" GB";
+
+const searchText=
+phone.name+" "+storageText+" used phone India";
+
+if(site==="google"){
+return"https://www.google.com/search?q="+
+encodeURIComponent(searchText);
+}
+
+if(site==="olx"){
+
+const olxQuery=
+encodeURIComponent(
+phone.name+" "+storageText
+).replace(/%20/g,"-");
+
+return"https://www.olx.in/items/q-"+olxQuery;
+}
+
+if(site==="facebook"){
+
+return"https://www.facebook.com/marketplace/india/search?query="+
+encodeURIComponent(
+phone.name+" "+storageText
+);
+
+}
+
+if(site==="amazon"){
+
+return"https://www.amazon.in/s?k="+
+encodeURIComponent(
+phone.name+" "+storageText
+);
+
+}
+
+if(site==="flipkart"){
+
+return"https://www.flipkart.com/search?q="+
+encodeURIComponent(
+phone.name+" "+storageText
+);
+
+}
+
+return"#";
+}
+
+function showMarketplaceLinks(){
+
+const name=
+document.getElementById(
+"marketplacePhone"
+).value;
+
+const storage=Number(
+document.getElementById(
+"marketplaceStorage"
+).value
+);
+
+const phone=phones.find(
+p=>p.name===name
+);
+
+const box=
+document.getElementById(
+"marketplaceResult"
+);
+
+if(!phone){
+
+box.innerHTML="";
+return;
+
+}
+
+const storageText=
+storage===1024
+?"1 TB"
+:storage+" GB";
+
+box.innerHTML=`
+
+<div class="result">
+
+<h3>🔎 ${phone.name} • ${storageText}</h3>
+
+<p>
+Search current listings and shopping results:
+</p>
+
+<div class="marketplace-links">
+
+<a href="${marketplaceUrl("olx",phone,storage)}"
+target="_blank"
+rel="noopener noreferrer">
+OLX
+</a>
+
+<a href="${marketplaceUrl("facebook",phone,storage)}"
+target="_blank"
+rel="noopener noreferrer">
+Facebook Marketplace
+</a>
+
+<a href="${marketplaceUrl("google",phone,storage)}"
+target="_blank"
+rel="noopener noreferrer">
+Google
+</a>
+
+<a href="${marketplaceUrl("amazon",phone,storage)}"
+target="_blank"
+rel="noopener noreferrer">
+Amazon
+</a>
+
+<a href="${marketplaceUrl("flipkart",phone,storage)}"
+target="_blank"
+rel="noopener noreferrer">
+Flipkart
+</a>
+
+</div>
+
+<p class="small">
+Search results are provided by external websites. Availability,
+condition and prices can change at any time.
+</p>
+
+</div>
+`;
 }
 
 /* BEST DEALS */
@@ -2575,6 +2768,10 @@ const batteryPhone=document.getElementById(
 "batteryPhone"
 );
 
+const marketplacePhone=document.getElementById(
+"marketplacePhone"
+);
+
 phones.forEach(p=>{
 
 deal.add(new Option(p.name,p.name));
@@ -2592,6 +2789,10 @@ batteryPhone.add(
 new Option(p.name,p.name)
 );
 
+marketplacePhone.add(
+new Option(p.name,p.name)
+);
+
 });
 
 c1.value="iPhone 13";
@@ -2606,6 +2807,14 @@ cityPhone.value="iPhone 13";
 storageComparePhone.value="iPhone 13";
 
 batteryPhone.value="iPhone 13";
+
+marketplacePhone.value="iPhone 13";
+
+const marketplaceStorage=document.getElementById(
+"marketplaceStorage"
+);
+
+marketplaceStorage.value="128";
 
 const yearSelect=document.getElementById(
 "purchaseYear"
@@ -2631,6 +2840,7 @@ showPriceHistory();
 showCityDeal();
 showStorageComparison();
 showBatteryAdjustedPrice();
+showMarketplaceLinks();
 }
 
 function showTopScores(){
